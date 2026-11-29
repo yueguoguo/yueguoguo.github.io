@@ -118,6 +118,13 @@ can do depends on how its members organize, coordinate, and interact. That
 idea feels especially relevant now that AI can make each of us much more
 productive on our own.
 
+![Diagram of AI-mediated and whiteboard-centered collaboration](/images/whiteboarding-collaboration.svg)
+
+<font size="1">In the AI-mediated workflow (top), participants' inputs pass
+through AI and human review before being consolidated. At the whiteboard
+(bottom), participants develop and revise ideas together through immediate
+feedback.</font>
+
 From the start of a project through execution, AI helps us stay in touch by
 summarizing discussions and capturing what matters in shared documents. Even
 when we talk often, each of us can drift from what we agreed as we get on with
