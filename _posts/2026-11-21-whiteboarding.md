@@ -1,20 +1,22 @@
 ---
 layout:     post
-title:      Why I Went Back to the Whiteboard for Brainstorming
+title:      Why I Went Back to the Whiteboard in the Age of AI
 date:       2026-11-21 00:00:00
-summary:    What whiteboarding helps me do in the age of AI
+summary:    How whiteboarding and AI help teams think and work together
 ---
 
 I know I might sound like a caveman for saying this, and I can already imagine
 people calling me old-fashioned and rattling off a list of perfectly good tools
-to show that AI can do everything a whiteboard does in a brainstorming session.
-I still think today's AI falls short as a replacement because the way it works
-can make some tasks slower and the results less useful than I would expect.
-Once I started noticing this, I looked into the research and found plenty that
-helped explain what I was seeing. I also went back to some old-fashioned ways of
-tackling problems at work and found they still worked well.
+for brainstorming with AI. I find those tools useful too. AI helps us sift
+through information, reason through options, and get work done faster. The more
+capable it gets, the more I think about where a team needs to reason together.
+What surprised me wasn’t how much AI could do. It was how easily a team could
+arrive at a polished answer without everyone having followed the reasoning that
+produced it. I've found myself reaching for a marker again when we need to frame
+a problem, compare assumptions, or revisit a decision. Sometimes that happens
+before we bring in AI. Sometimes it happens while we're working with it.
 
-## Why the whiteboard is still my first choice
+## Why the whiteboard still has a place
 
 Teams have all sorts of ways to communicate, but talking face to face while
 writing and drawing is one of the most direct ways I know to work through an
@@ -22,16 +24,17 @@ idea together. We can hear someone explain a point, see what they're pointing
 at, and redraw it as we work out where our interpretations differ. A whiteboard
 brings all of that into the same conversation. Other tools can do this too. What
 matters is whether we can use what we see, hear, and do to give the problem our
-full attention. Bringing those cues together can make a discussion stick and
-help us do better work afterward.
+full attention. I find that especially useful when ideas are still taking shape
+or people are interpreting the same problem differently.
 
 There's an old saying in Chinese education. *Writing it out once is worth
 reading it a thousand times.* Writing and organizing information by hand can
 help us understand and remember it. This connects to *embodied cognition*, the
 idea that bodily activity can shape how we think. A [2026 multidisciplinary
-review](https://doi.org/10.3390/children13070940) discusses how the movement and
-visual feedback involved in handwriting can support conceptual learning,
-reflection, and the integration of knowledge. At a whiteboard, the person with
+review of handwriting in educational settings](https://doi.org/10.3390/children13070940)
+discusses how the movement and visual feedback involved in handwriting can
+support conceptual learning, reflection, and the integration of knowledge. At a
+whiteboard, the person with
 the marker is only one of the people doing the thinking. As someone explains a
 concept, the rest of us can follow their words, watch the drawing take shape,
 and pick up on gestures and eye contact. Those cues help us think alongside
@@ -44,18 +47,18 @@ to teach my daughter language basics and arithmetic. When she picks up the
 marker and works through examples herself, I can see her make sense of what
 we've covered and build on it.</font>
 
-AI tools can help generate ideas and automate much of the work we do on a
-whiteboard. The interaction itself is harder to reproduce. It reminds me of why
+AI tools can help generate ideas, explore alternatives, and automate parts of
+the work that follows. The value of live discussion reminds me of why
 some tech companies still use whiteboard coding in interviews even though we have
 excellent programming tools. Writing out the logic while explaining it aloud
 makes the reasoning visible and gives everyone in the room a chance to follow
-and question it as it develops. So what do we lose when AI mediates that
-conversation?
+and question it as it develops. I want to keep that opportunity when AI is part
+of the conversation, too.
 
-### When perception and reasoning get separated
+### What we can miss when AI joins the conversation
 
-Today's AI can gather information from a given context and offer a plausible
-judgment. In [*Information Cocoon*](/2026/02/14/keep-intelligence/), I wrote
+Today's AI can gather information, reason through complex problems, and help
+plan what to do next. In [*Information Cocoon*](https://yueguoguo.github.io/2026/02/14/keep-intelligence/), I wrote
 about how AI can reinforce the information we already see and make it harder to
 think in new directions. The same feedback loop worries me when teams work
 together over time. If we get used to accepting AI's suggestions, we may spend
@@ -67,8 +70,8 @@ while others avoided challenging it. Both forms of agreement or deference
 increased participants' confidence in their decisions while reducing how openly
 they considered other views. Neutral responses could feel uncomfortable at
 first, but they encouraged participants to consider alternatives and engage more
-deeply. **Feeling more certain about a conclusion tells us little about how
-thoroughly we have reasoned through it.**
+deeply. The study looked at moral dilemmas. For team brainstorming, I take it
+as a reason to keep asking how we arrived at a plausible answer.
 
 I can imagine two ways a team might use AI to brainstorm:
 
@@ -78,9 +81,9 @@ I can imagine two ways a team might use AI to brainstorm:
    until they have a result they're happy with, then ask AI to combine the
    results.
 
-Both are reasonable ways to work. In both, AI plays a large role in gathering
-and processing information, and people can get used to picking up where it
-left off. At a whiteboard, everyone can see how an idea is proposed, questioned,
+Both are reasonable ways to work. The risk comes when the generated output
+takes the place of discussion and review becomes the first chance for the team
+to ask questions. At a whiteboard, everyone can see how an idea is proposed, questioned,
 revised, or dropped. Speech, sketches, gestures, and immediate feedback are
 part of the same conversation. Anyone can interrupt to ask how we got from one
 step to the next or correct a misunderstanding while it is still easy to see
@@ -92,10 +95,12 @@ In their account, people build common ground by checking that they've
 understood one another well enough to keep going. Dennis and colleagues'
 [media synchronicity theory](https://aisel.aisnet.org/misq/vol32/iss3/8/)
 distinguishes between *conveyance*, or sharing information, and *convergence*,
-or arriving at a common interpretation. The second benefits from being able to
-respond and clarify in real time. In either AI workflow, a continuous
-discussion can turn into separate rounds, each of which reorganizes,
-summarizes, and passes context to the next. Even when the resulting answer
+or arriving at a common interpretation. The theory predicts that the second
+benefits from being able to respond and clarify in real time. We compress
+information when we talk to each other, too. What synchronous discussion gives
+us is a chance to notice what got left out and ask about it on the spot. When
+an AI-assisted workflow splits the discussion into rounds, each handoff can
+reorganize and summarize the context for the next. Even when the resulting answer
 looks complete, people may have missed the reasoning that led a teammate to a
 particular judgment. An AI summary can sound familiar and still feel generic.
 It can also be hard to challenge when you never saw the steps that led to it.
@@ -103,27 +108,31 @@ Over time, that's what worries me most.
 **It gets easier to agree on an answer without having built a shared
 understanding of how we got there.**
 
-### Why shared context is hard to maintain
+There’s another habit I’ve been trying to maintain. When I work on a problem
+with AI, I occasionally ask myself whether I could still reason through it
+without the tool. I may not end up doing everything myself, but I want to know
+that I still understand the assumptions, the decisions, and the steps connecting
+them. I think the same principle applies to teams. We should be able to explain
+not only what we’ve agreed to do, but why.
 
-I've run into this on my own team. As the team has grown, so has our project
-workload, and I spend more time working with technical leads and engineers to
-turn ideas into something we can build. Early in a project, those ideas change
-quickly. The technology we plan to use keeps evolving, and advances in AI change
-what our internal and external stakeholders need. We have to keep checking
-that we're working toward the same goals, adjust how we work, and make sure
-what we deliver still meets the business need. A [2026 DeepMind Institute
-essay](https://institute.deepmind.com/essays/artificial-symbiotic-intelligence/)
+### Why team context is hard to keep aligned
+
+Keeping people aligned gets harder as technical teams grow and projects become
+more complex. Early ideas change quickly, the technology keeps evolving, and
+new AI capabilities can change what people expect from a project. The team has
+to keep checking that everyone is working toward the same goals and that the
+plan still serves the people who will use what gets built. A [2026 DeepMind
+Institute essay](https://institute.deepmind.com/essays/artificial-symbiotic-intelligence/)
 argues that intelligence can emerge through collaboration and that what a group
 can do depends on how its members organize, coordinate, and interact. That
 idea feels especially relevant now that AI can make each of us much more
 productive on our own.
 
-![Diagram of AI-mediated and whiteboard-centered collaboration](/images/whiteboarding-collaboration.svg)
+![Problem framing, AI-assisted work, and team alignment linked by two-way feedback](/images/whiteboarding-collaboration.svg)
 
-<font size="1">In the AI-mediated workflow (top), participants' inputs pass
-through AI and human review before being consolidated. At the whiteboard
-(bottom), participants develop and revise ideas together through immediate
-feedback.</font>
+<font size="1">A whiteboard discussion can help a team frame the problem, and
+AI can help explore options and carry out the work. As results come in, the team
+can revisit its assumptions and adjust both the problem and the plan.</font>
 
 From the start of a project through execution, AI helps us stay in touch by
 summarizing discussions and capturing what matters in shared documents. Even
@@ -135,15 +144,13 @@ Jaime Teevan argues that teams need to build the context that guides their AI.
 Along with sharing information, that means agreeing on goals, developing a
 common understanding, and continuing to check how we evaluate the work.
 
-We tried using a knowledge vault and a shared repository of AI skills so that
-everyone could work from the same context between conversations. Both took more
-coordination to keep current, and stale information could hurt the quality of
-what we delivered. Even when we had a shared record to point to, teammates kept
-working with other colleagues, reading new technical material, and discussing
-the project in different meetings. Doing the work itself gave people reasons
-to revise their judgments. The team's understanding kept changing between
-updates, and we couldn't capture every change in the shared repository as it
-happened.
+Shared knowledge bases and repositories of AI skills give teams a starting
+point between conversations, and both take coordination to keep current.
+People keep working with other colleagues, reading new technical material,
+and making decisions in different meetings. Doing the work itself gives them
+reasons to revise their judgments. A team can be looking at the same document
+while its members have already formed different views. Sometimes the quickest
+way to find that out is to get together and talk through what's changed.
 
 ### The trust teams need
 
@@ -160,15 +167,15 @@ for participants to tell when someone was returning their gaze, weakening a cue
 that was readily available in person.
 
 **Trust is part of how teams work.** A [2026 study in the *Journal of Occupational
-and Organizational Psychology*](https://doi.org/10.1111/joop.70129) found that when team members addressed the causes
-of one another's negative emotions early, their teams tended to have less
-interpersonal conflict. Less conflict was, in turn, associated with better
+and Organizational Psychology*](https://doi.org/10.1111/joop.70129) examined
+697 teams in a financial organization and found that when team members addressed
+the causes of one another's negative emotions early, their teams tended to have
+less interpersonal conflict. Less conflict was, in turn, associated with better
 performance. How we respond to each other can affect how well we work together.
-People also need ways to establish trust in AI, and AI systems that work
-together need ways to establish when they can rely on each other. That kind of
-trust depends on reliability, transparency, and the mechanisms built into the
-system. Between people, trust also grows out of relationships, emotions, and
-shared experiences.
+Trust between people grows out of relationships and shared experiences. When I
+rely on AI, I calibrate that trust to how consistently it performs on the task,
+what I know about its limits, and whether I can check its work. When AI systems
+work together, reliability and checks at each handoff matter for the same reason.
 
 It's hard to move quickly on a project with a team you barely know. You may
 still be figuring out both what the other team knows and how comfortable you
@@ -181,27 +188,26 @@ conversations give people a chance to get to know and trust one another.
 ## Conclusion
 
 Going back to the whiteboard feels like a sensible choice precisely because AI
-has become so capable. It's worth reconsidering what we can delegate and where
-our own participation still makes a difference. Of course I want us to get
-things done efficiently, but when a team works together over time, understanding
-*why* we're doing something can matter as much as doing it well. Getting there
-can take several conversations, and we may disagree along the way. I've come to
-see those conversations as time well spent. AI may soon be better at helping
-with some of these problems. For now, I'm happy to spend a little longer at the
-whiteboard with my colleagues, drawing out the problem, making room for
-different ideas, and deciding together what to do next.
+has become so capable. I can use AI to explore options and move the work forward,
+then pick up the marker again when we need to work out what those results mean
+together. When a team works together over time, understanding *why* we're doing
+something can matter as much as doing it well. Getting there can take several
+conversations, and we may disagree along the way. Even when AI could give us
+an answer more quickly, I'm sometimes happy to spend a little longer at the
+whiteboard drawing out the problem, making room for different ideas, and
+deciding together what to do next.
 
 ## Citation
 
 Plain citation
 
-Zhang, Le. “Why I Went Back to the Whiteboard for Brainstorming.” Thinkloud, November 21, 2026. [Post URL](https://yueguoguo.github.io/2026/11/21/whiteboarding/).
+Zhang, Le. “Why I Went Back to the Whiteboard in the Age of AI.” Thinkloud, November 21, 2026. [Post URL](https://yueguoguo.github.io/2026/11/21/whiteboarding/).
 
 BibTeX
 
 ```
 @article{yueguoguo2026whiteboarding,
-   title   = "Why I Went Back to the Whiteboard for Brainstorming",
+   title   = "Why I Went Back to the Whiteboard in the Age of {AI}",
    author  = "Zhang, Le",
    journal = "yueguoguo.github.io",
    year    = "2026",
