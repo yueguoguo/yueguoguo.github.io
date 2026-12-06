@@ -4,7 +4,7 @@ Le Zhang’s personal site. It uses Jekyll and al-folio v1.2 (`al_folio_core` 1.
 
 ## Preview locally
 
-Using Ruby 3.3.8 and Bundler, run:
+Using Ruby 3.3 and Bundler, run:
 
 ```sh
 bundle install
