@@ -33,6 +33,7 @@ const news = defineCollection({
       title: z.string(),
       link: z.string().startsWith("/").or(z.url()).optional(),
       description: z.string(),
+      linkLabel: z.string().optional(),
       image: image(),
       imageAlt: z.string().min(1),
     }),
@@ -44,6 +45,7 @@ const work = defineCollection({
     z.object({
       title: z.string(),
       period: z.string().optional(),
+      summary: z.string().optional(),
       link: z.string().startsWith("/").or(z.url()).optional(),
       image: image().optional(),
       imageAlt: z.string().min(1).optional(),

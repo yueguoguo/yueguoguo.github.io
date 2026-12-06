@@ -14,14 +14,20 @@ const { title, link, image, imageAlt } = Astro.props
 
 <li>
   <article>
-    {image
-      ? <Image src={image} alt={imageAlt ?? ""} widths={[240, 400, 600]} sizes="(min-width: 64rem) 18vw, 28vw" />
-      : <div class="placeholder">Project snapshot</div>}
-    <div class="details">
+    <header>
       <slot name="meta" />
       <h2>{link ? <a href={link}>{title}</a> : title}</h2>
-      <slot />
-    </div>
+    </header>
+    <slot name="intro" />
+    {image && (
+      <Image
+        src={image}
+        alt={imageAlt ?? ""}
+        widths={[360, 640, 960, 1200]}
+        sizes="(min-width: 42rem) 40rem, calc(100vw - 2rem)"
+      />
+    )}
+    <slot />
   </article>
 </li>
 
@@ -33,37 +39,25 @@ const { title, link, image, imageAlt } = Astro.props
 
   article {
     display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
-    align-items: start;
-    gap: var(--space-xs);
+    gap: var(--space-s);
+    max-inline-size: var(--measure);
+    overflow-wrap: anywhere;
   }
 
-  .details {
+  header {
     display: grid;
     gap: var(--space-3xs);
-    overflow-wrap: anywhere;
+  }
+
+  h2 {
+    font-weight: 700;
   }
 
   img {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: var(--radius-sm);
-  }
-
-  .placeholder {
-    display: grid;
-    place-items: center;
-    min-height: 5rem;
-    aspect-ratio: 16 / 9;
-    padding: var(--space-3xs);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
-    color: var(--muted-foreground);
-    text-align: center;
-  }
-
-  h2 {
-    font-weight: 700;
   }
 </style>

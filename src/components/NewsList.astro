@@ -1,5 +1,5 @@
 ---
-import SnapshotRow from "@/components/SnapshotRow.astro"
+import SnapshotEntry from "@/components/SnapshotEntry.astro"
 import { formatDate } from "@/lib/utils"
 import type { CollectionEntry } from "astro:content"
 
@@ -8,11 +8,16 @@ const { items } = Astro.props
 ---
 
 <ul>
-  {items.map(({ date, title, link, description, image, imageAlt }) => (
-    <SnapshotRow {title} {link} {image} {imageAlt}>
+  {items.map(({ date, title, link, linkLabel, description, image, imageAlt }) => (
+    <SnapshotEntry {title} {link} {image} {imageAlt}>
       <time slot="meta" datetime={date.toISOString()}>{formatDate(date)}</time>
-      <p>{description}</p>
-    </SnapshotRow>
+      <prose-content slot="intro">
+        <p>
+          {description}
+          {link && <> <a href={link}>{linkLabel ?? "Read more"}</a>.</>}
+        </p>
+      </prose-content>
+    </SnapshotEntry>
   ))}
 </ul>
 

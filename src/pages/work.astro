@@ -1,6 +1,6 @@
 ---
 import MetaPage from "@/components/MetaPage.astro"
-import SnapshotRow from "@/components/SnapshotRow.astro"
+import SnapshotEntry from "@/components/SnapshotEntry.astro"
 import Layout from "@/layouts/Layout.astro"
 import { getCollection, render } from "astro:content"
 
@@ -11,22 +11,23 @@ const projects = await Promise.all(work.map(async (project) => ({
 })))
 ---
 
-<Layout wide>
+<Layout bodyLinkColor>
   <MetaPage slot="head" title="Work" />
   <ul>
     {projects.length === 0 && (
-      <SnapshotRow title="Project title">
+      <SnapshotEntry title="Project title">
         <prose-content>
           <p>Add a short overview of the project and your role.</p>
           <p>Describe what you built, how you approached it, and what came out of the work.</p>
         </prose-content>
-      </SnapshotRow>
+      </SnapshotEntry>
     )}
-    {projects.map(({ title, link, image, imageAlt, period, Content }) => (
-      <SnapshotRow {title} {link} {image} {imageAlt}>
+    {projects.map(({ title, link, image, imageAlt, period, summary, Content }) => (
+      <SnapshotEntry {title} {link} {image} {imageAlt}>
         {period && <p slot="meta" class="period">{period}</p>}
+        {summary && <prose-content slot="intro"><p>{summary}</p></prose-content>}
         <prose-content><Content /></prose-content>
-      </SnapshotRow>
+      </SnapshotEntry>
     ))}
   </ul>
 </Layout>

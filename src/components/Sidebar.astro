@@ -116,8 +116,10 @@ const section = NAVIGATION.find(
 
     a {
       display: block;
+      color: var(--muted-foreground);
 
       &[aria-current="page"] {
+        color: var(--foreground);
         font-weight: 700;
       }
     }

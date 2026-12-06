@@ -32,12 +32,16 @@ body {
 }
 
 a {
-  color: var(--accent-color);
+  color: var(--foreground);
   text-decoration: underline;
   text-decoration-thickness: max(1px, 0.0625em);
   text-decoration-skip-ink: none;
   text-underline-position: under;
   text-underline-offset: -0.06em;
+}
+
+main[data-body-links] prose-content a:not([data-heading-anchor], :is(h1, h2, h3, h4, h5, h6) a) {
+  color: var(--accent-color);
 }
 
 prose-content {

@@ -20,7 +20,7 @@ const authors = await getEntries(post.data.authors)
 const contents = headings.filter(({ depth }) => depth >= 2 && depth <= 4)
 ---
 
-<Layout crumbs={[{ label: post.data.title, href: post.data.path }]}>
+<Layout bodyLinkColor crumbs={[{ label: post.data.title, href: post.data.path }]}>
   <MetaPost slot="head" post={post} />
   {contents.length > 0 && <TableOfContents slot="toc" headings={contents} />}
   <article>
