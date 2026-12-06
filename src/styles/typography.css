@@ -6,7 +6,7 @@
   --tracking-tight: -0.015em;
   --leading-offset: 0.65rem;
 
-  --prose-foreground: color-mix(in oklab, var(--foreground) 80%, transparent);
+  --prose-foreground: light-dark(#5c5c5c, #bdbdbd);
   --prose-marker:     color-mix(in oklab, var(--foreground) 30%, transparent);
 
   --measure: 40rem;
@@ -46,7 +46,7 @@ prose-content a:not([data-heading-anchor], :is(h1, h2, h3, h4, h5, h6) a) {
 prose-content {
   display: block;
   line-height: calc(var(--leading-offset) + 1em);
-  color: var(--foreground);
+  color: var(--prose-foreground);
   text-wrap: pretty;
   overflow-wrap: break-word;
 
