@@ -1,108 +1,16 @@
 ---
 import MetaPage from "@/components/MetaPage.astro"
-import NewsList from "@/components/NewsList.astro"
 import Layout from "@/layouts/Layout.astro"
-import { getPosts, getNews } from "@/lib/content"
-import { formatDate } from "@/lib/utils"
 import { getEntry } from "astro:content"
 
-const [author, posts, news] = await Promise.all([
-  getEntry("authors", "le-zhang"),
-  getPosts(),
-  getNews(),
-])
+const author = await getEntry("authors", "le-zhang")
 if (!author) throw new Error("Missing Le Zhang author profile")
 ---
 
 <Layout>
   <MetaPage slot="head" />
-  <section class="intro" aria-labelledby="name">
-    <div>
-      <h1 id="name">{author.data.name}</h1>
-      <prose-content>
-        <p>{author.data.bio}</p>
-        <p>On Thinkloud, I write about how teams design, operate, and make decisions with AI.</p>
-      </prose-content>
-    </div>
-    <img src={author.data.avatar} alt="Illustrated portrait of Le Zhang" width="400" height="400">
-  </section>
-
-  <section class="home-section" aria-labelledby="latest-posts">
-    <h2 id="latest-posts">Latest posts</h2>
-    <ul class="latest-posts">
-      {posts.slice(0, 3).map(({ data }) => (
-        <li>
-          <a href={data.path}>{data.title}</a>
-          <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
-        </li>
-      ))}
-    </ul>
-    <a class="view-all" href="/writing/">View all posts</a>
-  </section>
-
-  <section class="home-section" aria-labelledby="recent-news">
-    <h2 id="recent-news">News</h2>
-    <NewsList items={news.slice(0, 2)} />
-    <a class="view-all" href="/news/">View all news</a>
-  </section>
+  <prose-content>
+    <h1>{author.data.name}</h1>
+    <p>Writing about applied AI, system design, and how teams make decisions.</p>
+  </prose-content>
 </Layout>
-
-<style>
-  .intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: var(--space-m);
-
-    h1 {
-      font-size: var(--step-3);
-      line-height: calc(var(--leading-offset) + 1em);
-      font-weight: var(--font-weight-medium);
-      margin-block-end: var(--space-xs);
-    }
-
-    img {
-      width: clamp(5rem, 12vw, 8.5rem);
-      height: auto;
-      border-radius: var(--radius-sm);
-    }
-
-    @media (width < 32rem) {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .home-section {
-    border-block-start: 1px solid var(--border);
-    margin-block-start: var(--space-l);
-    padding-block-start: var(--space-m);
-
-    h2 {
-      font-size: var(--step-1);
-      font-weight: var(--font-weight-medium);
-      margin-block-end: var(--space-xs);
-    }
-
-    .latest-posts > li {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: var(--space-3xs) var(--space-s);
-      margin-block-end: var(--space-2xs);
-
-      @media (width < 32rem) {
-        flex-direction: column;
-      }
-    }
-
-    .latest-posts time, .view-all {
-      font-size: var(--step--1);
-      color: var(--muted-foreground);
-    }
-
-    .view-all {
-      display: inline-block;
-      margin-block-start: var(--space-xs);
-    }
-  }
-</style>

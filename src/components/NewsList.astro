@@ -1,38 +1,62 @@
 ---
 import { formatDate } from "@/lib/utils"
+import { Image } from "astro:assets"
+import type { CollectionEntry } from "astro:content"
 
-type Props = { items: { date: Date; title: string; link: string }[] }
+type Props = { items: CollectionEntry<"news">["data"][] }
 const { items } = Astro.props
 ---
 
-<ul>
-  {items.map(({ date, title, link }) => (
+<ul class="news-feed">
+  {items.map(({ date, title, link, description, image, imageAlt }) => (
     <li>
-      <time datetime={date.toISOString()}>{formatDate(date)}</time>
-      <a href={link}>{title}</a>
+      <article>
+        <Image src={image} alt={imageAlt} widths={[360, 600, 1000, 1200]} sizes="(min-width: 64rem) 46vw, (min-width: 48rem) 44rem, calc(100vw - 2rem)" />
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        <h2><a href={link}>{title}</a></h2>
+        <p>{description}</p>
+      </article>
     </li>
   ))}
 </ul>
 
 <style>
-  ul {
+  .news-feed {
     display: grid;
-    gap: var(--space-xs);
+    gap: var(--space-m);
   }
 
-  li {
-    display: grid;
-    align-items: baseline;
-    grid-template-columns: 8.5rem minmax(0, 1fr);
-    gap: var(--space-3xs) var(--space-xs);
+  li + li {
+    border-block-start: 1px solid var(--border);
+    padding-block-start: var(--space-m);
+  }
 
-    @media (width < 32rem) {
-      grid-template-columns: 1fr;
-    }
+  article {
+    display: grid;
+    gap: var(--space-3xs);
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    margin-block-end: var(--space-2xs);
   }
 
   time {
     font-size: var(--step--1);
+    color: var(--muted-foreground);
+  }
+
+  h2 {
+    font-size: var(--step-1);
+    font-weight: var(--font-weight-medium);
+    line-height: calc(var(--leading-offset) + 1em);
+  }
+
+  p {
     color: var(--muted-foreground);
   }
 </style>

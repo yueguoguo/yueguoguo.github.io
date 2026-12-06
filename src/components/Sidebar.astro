@@ -15,8 +15,7 @@ const section = NAVIGATION.find(
 <aside data-bar>
   <sidebar-inner>
     <a href="/" aria-label={SITE.title}>
-      <img src="/favicon-192x192.png" alt="" width="18" height="18">
-      <span>{SITE.title}</span>
+      {SITE.title}
     </a>
     <nav aria-label="Main navigation">
       <ul>
@@ -98,18 +97,6 @@ const section = NAVIGATION.find(
       font-size: var(--step-0);
       color: var(--foreground);
       text-decoration-line: none;
-
-      img {
-        inline-size: 1.125rem;
-        block-size: 1.125rem;
-        flex-shrink: 0;
-      }
-
-      @media (width < 26rem) {
-        span {
-          display: none;
-        }
-      }
     }
 
     @media (width < 64rem) {

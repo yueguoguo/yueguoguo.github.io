@@ -15,11 +15,12 @@ export default defineConfig({
   site: "https://yueguoguo.github.io",
   trailingSlash: "always",
   redirects: {
-    "/about/": "/",
+    "/about/": "/bio/",
     "/blog/": "/writing/",
-    "/contact/": "/links/",
+    "/contact/": "/bio/",
+    "/links/": "/bio/",
     "/portfolio/": "/",
-    "/thanks/": "/links/",
+    "/thanks/": "/bio/",
     "/page2/": "/writing/",
     "/page3/": "/writing/",
     "/page4/": "/writing/",
@@ -30,7 +31,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) =>
-        !/\/(?:about|blog|contact|portfolio|thanks|page[2-6])\/$/.test(page),
+        !/\/(?:about|blog|contact|links|portfolio|thanks|page[2-6])\/$/.test(page),
     }),
     {
       name: "legacy-sitemap",

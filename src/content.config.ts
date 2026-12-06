@@ -28,11 +28,15 @@ const blog = defineCollection({
 
 const news = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/news" }),
-  schema: z.object({
-    date: z.coerce.date(),
-    title: z.string(),
-    link: z.string().startsWith("/").or(z.url()),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      date: z.coerce.date(),
+      title: z.string(),
+      link: z.string().startsWith("/").or(z.url()),
+      description: z.string(),
+      image: image(),
+      imageAlt: z.string().min(1),
+    }),
 })
 
 export const collections = { authors, blog, news }
