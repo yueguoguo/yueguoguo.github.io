@@ -1,0 +1,30 @@
+---
+layout: page
+title: Writing
+permalink: /writing/
+nav: true
+nav_order: 1
+redirect_from:
+  - /blog/
+  - /page2/
+  - /page3/
+  - /page4/
+  - /page5/
+  - /page6/
+---
+
+<p>Essays on AI, software engineering, and how teams work. <a href="{{ '/feed.xml' | relative_url }}">Subscribe via RSS</a>.</p>
+
+{% assign posts_by_year = site.posts | group_by_exp: 'post', "post.date | date: '%Y'" %}
+{% for year in posts_by_year %}
+  <h2>{{ year.name }}</h2>
+  <ul class="post-list">
+    {% for post in year.items %}
+      <li>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <p class="post-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time></p>
+        {% if post.summary %}<p>{{ post.summary | escape }}</p>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endfor %}

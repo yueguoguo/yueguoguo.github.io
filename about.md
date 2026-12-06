@@ -1,10 +1,9 @@
 ---
-layout: about_page
+layout: page
+title: About Le
 permalink: /about/
 tags: about
 ---
-
-<h2>About Le</h2>
 
 <p>Le is leading the Data Science and AI team at AMD, where he builds scalable machine learning and artificial intelligence
 tools and platforms for AMD CPU and GPU products.</p> 

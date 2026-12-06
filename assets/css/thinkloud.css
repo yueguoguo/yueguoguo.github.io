@@ -1,0 +1,68 @@
+.thinkloud-home > section + section {
+  margin-block-start: 3rem;
+}
+
+.thinkloud-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 13rem);
+  align-items: center;
+  gap: 2rem;
+  padding-block: 1.5rem;
+}
+
+.thinkloud-intro h1 {
+  font-size: clamp(2.5rem, 7vw, 4.25rem);
+  line-height: 1.1;
+  margin-block: 0.25rem 1rem;
+}
+
+.thinkloud-masthead {
+  margin: 0;
+  color: var(--global-text-color-light);
+}
+
+.thinkloud-intro img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+.thinkloud-focus dt {
+  font-weight: 600;
+}
+
+.thinkloud-focus dd + dt {
+  margin-top: 1rem;
+}
+
+.thinkloud-latest {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+.thinkloud-latest li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding-block: 0.5rem;
+}
+
+.thinkloud-latest time {
+  color: var(--global-text-color-light);
+}
+
+#focus {
+  scroll-margin-top: 5rem;
+}
+
+@media (max-width: 575px) {
+  .thinkloud-intro {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .thinkloud-intro img {
+    max-width: 10rem;
+  }
+}

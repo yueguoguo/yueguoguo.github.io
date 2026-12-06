@@ -1,122 +1,77 @@
-# Site settings
-title:       Thinkloud 
-email:       yueguoguo1024@gmail.com     
-author:      Le Zhang 
-description: "Exploiting patterns from randomness."
-baseurl:     ""
-url:         "http://yueguoguo.github.io"
-date_format: "%b %-d, %Y"
+title: Thinkloud
+first_name: Le
+last_name: Zhang
+author: Le Zhang
+description: Writing about applied AI, system design, and how teams make decisions.
+url: https://yueguoguo.github.io
+baseurl: ""
+lang: en
+timezone: UTC
+icon: favicon-192x192.png
+email: yueguoguo1024@gmail.com
+footer_text: 'Built with <a href="https://github.com/alshedivat/al-folio">al-folio</a>.'
 
-# Google services
-google_verification:
-# Use either direct GA implementation or set up GTM account
-# - using both will skew your data (leave blank to not use at all)
-google_analytics:
-google_tag_manager:
-# Bing services
-bing_verification:
+theme: al_folio_core
+al_folio:
+  api_version: 1
+  style_engine: tailwind
+  tailwind:
+    version: 4.1.18
+    preflight: false
+    css_entry: assets/tailwind/app.css
+  distill:
+    engine: distillpub-template
+    source: al-org-dev/distill-template#al-folio
 
-# Optional features
-animated:             false
-show_related_posts:   false
-show_post_footers:    false
-show_social_icons:    true 
-ajaxify_contact_form: false
-enable_mathjax: false
-extended_fonts: false
-enable_anchorjs: false
-# Preview image for social media aka og:image and twitter:image
-post_preview_image: false
-
-# Facebook Page integration
-# (for instant articles and other stuff)
-fb_page: false
-fb_page_id:
-
-# Disqus post comments
-# (leave blank to disable Disqus)
-disqus_shortname:
-
-# Facebook Comments plugin
-# (leave blank to disable Facebook Comments, otherwise set it to true)
-facebook_comments:
-facebook_appid:
-facebook_comments_number: 10
-
-# Social icons
-github_username: yueguoguo
-bitbucket_username:
-stackoverflow_id:
-twitter_username:
-skype_username:
-steam_nickname:
-google_plus_id:
-linkedin_username: yueguoguo1024
-angellist_username:
-medium_id:
-bitcoin_url:
-paypal_url:
-flattr_button:
-telegram_username:
-vk_id:
-
-# Post sharing icons
-show_sharing_icons: false
-# Change to 'true' to enable individual icons
-share_facebook: false
-share_twitter: false
-share_googleplus: false
-share_linkedin: false
-share_digg: false
-share_tumblr: false
-share_reddit: false
-share_stumbleupon: false
-share_hackernews: false
-
-text:
-  pagination:
-    newer: 'Newer'
-    older: 'Older'
-  share_buttons:
-    text:         'Share this post!'
-    facebook:     'Share on Facebook'
-    twitter:      'Share on Twitter'
-    googleplus:   'Share on Google+'
-    linkedin:     'Share on LinkedIn'
-    digg:         'Share on Digg'
-    tumblr:       'Share on Tumblr'
-    reddit:       'Share on Reddit'
-    stumbleupon:  'Share on StumbleUpon'
-    hackernews:   'Share on Hacker News'
-  post:
-    updated:        'Updated'
-    minute_read:    'minute read'
-    related_posts:  'Related Posts'
-  index:
-    coming_soon: 'Coming soon...'
-  contact:
-    email:    'Email Address'
-    content:  'What would you like to say?'
-    subject:  'New submission!'
-    submit:   'Say Hello'
-    ajax:
-      sending:  'sending..'
-      sent:     'Message sent!'
-      error:    'Error!'
-  thanks: 'Thanks for reaching out. Will reply as soon as possible.'
-  og_locale: 'en_US'
-
-# Build settings
-markdown:     kramdown
-redcarpet:
-  extensions: ['smart', 'tables', 'with_toc_data']
-permalink:    pretty
-paginate:     4
+include: [_pages]
+exclude: [drafts, Gemfile, Gemfile.lock, LICENSE.txt, README.md, vendor]
+permalink: pretty
+markdown: kramdown
+kramdown:
+  input: GFM
 sass:
   style: compressed
-gems:
-  - jekyll-paginate
+
+collections:
+  news:
+    output: false
+
+navbar_fixed: true
+footer_fixed: false
+max_width: 930px
+enable_darkmode: true
+enable_navbar_social: true
+enable_progressbar: true
+search_enabled: true
+posts_in_search: true
+socials_in_search: true
+back_to_top: false
+
+plugins:
+  - jekyll-cache-bust
+  - al_folio_core
+  - al_icons
+  - al_search
+  - jekyll-3rd-party-libraries
+  - jekyll-redirect-from
   - jekyll-sitemap
-  - jekyll-relative-links
-# https://github.com/jekyll/jekyll/issues/2938
-exclude: [vendor]
+  - jekyll-socials
+  - jemoji
+
+third_party_libraries:
+  download: false
+  google_fonts:
+    url:
+      fonts: https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&display=swap
+  fontawesome:
+    integrity:
+      css: sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=
+    url:
+      css: https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@{{version}}/css/all.min.css
+    version: 7.2.0
+  academicons:
+    integrity:
+      css: sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=
+    url:
+      css: https://cdn.jsdelivr.net/npm/academicons@{{version}}/css/academicons.min.css
+    version: 1.9.5

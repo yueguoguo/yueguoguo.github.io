@@ -1,0 +1,44 @@
+---
+layout: default
+title: About
+permalink: /
+description: Le Zhang builds machine learning and AI platforms. Thinkloud is his personal site and essay archive.
+announcements:
+  limit: 2
+---
+
+<link rel="stylesheet" href="{{ '/assets/css/thinkloud.css' | relative_url }}">
+
+<div class="thinkloud-home">
+  <section class="thinkloud-intro" aria-labelledby="intro-title">
+    <div>
+      <p class="thinkloud-masthead">{{ site.title }}</p>
+      <h1 id="intro-title">Le Zhang</h1>
+      <p>I lead a Data Science and AI team at AMD, building machine learning tools and platforms for CPU and GPU products. On Thinkloud, I write about how teams design, operate, and make decisions with AI.</p>
+      <p><a href="#focus">Explore my focus areas</a> · <a href="{{ '/writing/' | relative_url }}">Read my writing</a></p>
+    </div>
+    <img src="{{ '/images/prof_pic_le.jpg' | relative_url }}" alt="Illustrated portrait of Le Zhang" width="400" height="400">
+  </section>
+
+  <section id="focus" aria-labelledby="focus-title">
+    <h2 id="focus-title">Focus areas</h2>
+    {% include thinkloud-focus.html %}
+  </section>
+
+  <section aria-labelledby="news-title">
+    <h2 id="news-title"><a href="{{ '/news/' | relative_url }}">News</a></h2>
+    {% include news.liquid limit=true %}
+  </section>
+
+  <section aria-labelledby="writing-title">
+    <h2 id="writing-title"><a href="{{ '/writing/' | relative_url }}">Latest writing</a></h2>
+    <ul class="thinkloud-latest">
+      {% for post in site.posts limit: 3 %}
+        <li>
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
