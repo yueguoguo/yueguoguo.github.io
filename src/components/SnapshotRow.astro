@@ -1,0 +1,69 @@
+---
+import type { ImageMetadata } from "astro"
+import { Image } from "astro:assets"
+
+type Props = {
+  title: string
+  link?: string
+  image?: ImageMetadata
+  imageAlt?: string
+}
+
+const { title, link, image, imageAlt } = Astro.props
+---
+
+<li>
+  <article>
+    {image
+      ? <Image src={image} alt={imageAlt ?? ""} widths={[240, 400, 600]} sizes="(min-width: 64rem) 18vw, 28vw" />
+      : <div class="placeholder">Project snapshot</div>}
+    <div class="details">
+      <slot name="meta" />
+      <h2>{link ? <a href={link}>{title}</a> : title}</h2>
+      <slot />
+    </div>
+  </article>
+</li>
+
+<style>
+  li + li {
+    border-block-start: 1px solid var(--border);
+    padding-block-start: var(--space-m);
+  }
+
+  article {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+    align-items: start;
+    gap: var(--space-xs);
+  }
+
+  .details {
+    display: grid;
+    gap: var(--space-3xs);
+    overflow-wrap: anywhere;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+  }
+
+  .placeholder {
+    display: grid;
+    place-items: center;
+    min-height: 5rem;
+    aspect-ratio: 16 / 9;
+    padding: var(--space-3xs);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--muted-foreground);
+    text-align: center;
+  }
+
+  h2 {
+    font-weight: 700;
+  }
+</style>

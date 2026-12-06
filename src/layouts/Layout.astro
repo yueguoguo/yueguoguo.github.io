@@ -20,9 +20,9 @@ import MetaHead from "@/components/MetaHead.astro"
 import Sidebar from "@/components/Sidebar.astro"
 import { SITE } from "@/consts"
 
-type Props = { crumbs?: { label: string; href: string }[] }
+type Props = { crumbs?: { label: string; href: string }[]; wide?: boolean }
 
-const { crumbs } = Astro.props
+const { crumbs, wide = false } = Astro.props
 ---
 
 <html lang={SITE.locale} dir={SITE.dir}>
@@ -41,7 +41,7 @@ const { crumbs } = Astro.props
             <page-toc><slot name="toc" /></page-toc>
           )}
       </page-header>
-      <page-content>
+      <page-content class:list={[{ wide }]}>
         <main><slot /></main>
         <page-footer><Footer /></page-footer>
       </page-content>
@@ -120,6 +120,12 @@ const { crumbs } = Astro.props
     grid-row: 1;
     min-width: 0;
     margin-block-start: -0.1em;
+
+    &.wide {
+      @media (width >= 64rem) {
+        grid-column-end: 12;
+      }
+    }
 
     main {
       flex: 1;

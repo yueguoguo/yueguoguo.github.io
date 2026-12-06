@@ -20,7 +20,7 @@ export default defineConfig({
     "/blog/": "/writing/",
     "/contact/": "/",
     "/links/": "/",
-    "/portfolio/": "/",
+    "/portfolio/": "/work/",
     "/thanks/": "/",
     "/page2/": "/writing/",
     "/page3/": "/writing/",

@@ -9,9 +9,6 @@ const news = await getNews()
 
 <Layout>
   <MetaPage slot="head" title="News" />
-  <prose-content>
-    <h1>News</h1>
-    {news.length === 0 && <p>No news yet.</p>}
-  </prose-content>
+  {news.length === 0 && <prose-content><p>No news yet.</p></prose-content>}
   {news.length > 0 && <NewsList items={news} />}
 </Layout>

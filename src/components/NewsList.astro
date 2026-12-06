@@ -1,61 +1,28 @@
 ---
+import SnapshotRow from "@/components/SnapshotRow.astro"
 import { formatDate } from "@/lib/utils"
-import { Image } from "astro:assets"
 import type { CollectionEntry } from "astro:content"
 
 type Props = { items: CollectionEntry<"news">["data"][] }
 const { items } = Astro.props
 ---
 
-<ul class="news-feed">
+<ul>
   {items.map(({ date, title, link, description, image, imageAlt }) => (
-    <li>
-      <article>
-        <Image src={image} alt={imageAlt} widths={[240, 400, 600]} sizes="(min-width: 64rem) 14vw, 28vw" />
-        <div>
-          <time datetime={date.toISOString()}>{formatDate(date)}</time>
-          <h2>{link ? <a href={link}>{title}</a> : title}</h2>
-          <p>{description}</p>
-        </div>
-      </article>
-    </li>
+    <SnapshotRow {title} {link} {image} {imageAlt}>
+      <time slot="meta" datetime={date.toISOString()}>{formatDate(date)}</time>
+      <p>{description}</p>
+    </SnapshotRow>
   ))}
 </ul>
 
 <style>
-  .news-feed {
+  ul {
     display: grid;
     gap: var(--space-m);
   }
 
-  li + li {
-    border-block-start: 1px solid var(--border);
-    padding-block-start: var(--space-m);
-  }
-
-  article {
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
-    align-items: start;
-    gap: var(--space-xs);
-  }
-
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: var(--radius-sm);
-  }
-
   time {
     color: var(--muted-foreground);
-  }
-
-  h2 {
-    font-weight: 700;
-  }
-
-  p {
-    margin-block-start: var(--space-3xs);
   }
 </style>

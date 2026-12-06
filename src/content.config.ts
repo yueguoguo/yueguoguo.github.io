@@ -38,4 +38,19 @@ const news = defineCollection({
     }),
 })
 
-export const collections = { authors, blog, news }
+const work = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/work" }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      period: z.string().optional(),
+      link: z.string().startsWith("/").or(z.url()).optional(),
+      image: image().optional(),
+      imageAlt: z.string().min(1).optional(),
+    }).refine(({ image, imageAlt }) => !image || imageAlt, {
+      path: ["imageAlt"],
+      message: "Add alternative text for the project snapshot.",
+    }),
+})
+
+export const collections = { authors, blog, news, work }
