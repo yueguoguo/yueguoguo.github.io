@@ -20,7 +20,6 @@ prose-content {
 
   summary {
     cursor: pointer;
-    font-weight: var(--font-weight-medium);
   }
 
   details[open] summary {

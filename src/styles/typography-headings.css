@@ -1,7 +1,6 @@
 prose-content {
   :is(h1, h2, h3, h4, h5, h6) {
     margin-block: 1.5em 0.5em;
-    font-weight: 700;
     line-height: calc(var(--leading-offset) + 1em);
     color: var(--foreground);
     text-wrap: balance;

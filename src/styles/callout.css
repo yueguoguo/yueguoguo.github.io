@@ -17,7 +17,6 @@ prose-content {
       align-items: center;
       cursor: pointer;
       list-style: none;
-      font-weight: var(--font-weight-medium);
       color: var(--callout-text);
 
       &::-webkit-details-marker {

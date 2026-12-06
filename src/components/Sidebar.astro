@@ -93,7 +93,6 @@ const section = NAVIGATION.find(
       align-items: center;
       gap: 0.5rem;
       width: fit-content;
-      font-weight: 700;
       text-transform: lowercase;
     }
 
@@ -116,7 +115,6 @@ const section = NAVIGATION.find(
 
       &[aria-current="page"] {
         color: var(--foreground);
-        font-weight: 700;
       }
     }
 
@@ -144,12 +142,6 @@ const section = NAVIGATION.find(
       ul {
         display: none;
       }
-    }
-  }
-
-  nav li:has(> ul) > a {
-    @media (width < 64rem) {
-      font-weight: 700;
     }
   }
 

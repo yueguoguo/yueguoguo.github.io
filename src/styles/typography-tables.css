@@ -34,7 +34,6 @@ prose-content {
 
     th {
       padding: 0.5em 1em;
-      font-weight: var(--font-weight-medium);
       color: var(--foreground);
       text-align: start;
     }

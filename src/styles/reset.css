@@ -45,8 +45,9 @@ a {
 }
 
 b,
-strong {
-  font-weight: bolder;
+strong,
+th {
+  font-weight: inherit;
 }
 
 code,

@@ -2,7 +2,6 @@
   --text-size: 1rem;
 
   --font-weight-normal: 400;
-  --font-weight-medium: 450;
 
   --tracking-tight: -0.015em;
   --leading-offset: 0.65rem;
@@ -24,6 +23,7 @@
 body {
   font-family: var(--font-sans);
   font-size: var(--text-size);
+  font-weight: var(--font-weight-normal);
   text-wrap: pretty;
 }
 

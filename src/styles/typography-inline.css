@@ -1,8 +1,4 @@
 prose-content {
-  :is(strong, b) {
-    font-weight: 700;
-  }
-
   :is(em, i) {
     font-style: italic;
   }
