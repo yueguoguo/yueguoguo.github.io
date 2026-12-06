@@ -34,7 +34,7 @@
       var(--grid-columns)
   );
   --bar-gutter: max(var(--grid-gutter), (100% - var(--measure)) / 2);
-  --navigation-divider: var(--accent-color);
+  --navigation-divider: #3B82F6;
 
   --page-offset-top: var(--space-xl);
   --page-offset-bottom: var(--space-m);

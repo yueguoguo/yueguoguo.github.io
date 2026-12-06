@@ -20,9 +20,9 @@ import MetaHead from "@/components/MetaHead.astro"
 import Sidebar from "@/components/Sidebar.astro"
 import { SITE } from "@/consts"
 
-type Props = { crumbs?: { label: string; href: string }[]; bodyLinkColor?: boolean }
+type Props = { crumbs?: { label: string; href: string }[] }
 
-const { crumbs, bodyLinkColor = false } = Astro.props
+const { crumbs } = Astro.props
 ---
 
 <html lang={SITE.locale} dir={SITE.dir}>
@@ -42,7 +42,7 @@ const { crumbs, bodyLinkColor = false } = Astro.props
           )}
       </page-header>
       <page-content>
-        <main data-body-links={bodyLinkColor || undefined}><slot /></main>
+        <main><slot /></main>
         <page-footer><Footer /></page-footer>
       </page-content>
     </page-grid>

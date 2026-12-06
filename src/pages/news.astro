@@ -7,7 +7,7 @@ import { getNews } from "@/lib/content"
 const news = await getNews()
 ---
 
-<Layout bodyLinkColor>
+<Layout>
   <MetaPage slot="head" title="News" />
   {news.length === 0 && <prose-content><p>No news yet.</p></prose-content>}
   {news.length > 0 && <NewsList items={news} />}

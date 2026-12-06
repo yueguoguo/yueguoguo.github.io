@@ -2,8 +2,6 @@
 title: "Recommenders"
 period: "2018"
 link: "https://github.com/recommenders-team/recommenders"
-image: "../../assets/work/recommenders.webp"
-imageAlt: "GitHub preview card for the Recommenders project."
 summary: "Recommenders is an open-source project that helps developers and researchers build, evaluate, and deploy recommendation systems. It combines Python utilities with Jupyter notebooks that cover data preparation, model training, offline evaluation, tuning, and deployment."
 ---
 

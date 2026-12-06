@@ -13,7 +13,7 @@ bun run dev
 
 Run `bun run build` to type-check and generate the static site in `dist/`.
 
-Posts live in `src/content/blog/`. The `path` field sets each post’s public URL, including existing links inherited from Jekyll. Add future news as Markdown in `src/content/news/`, with a title, date, description, image path, image alt text, and an optional link. Store snapshots in `src/assets/news/` and link to them from the Markdown front matter. Public article images stay under `public/images/`.
+Posts live in `src/content/blog/`. The `path` field sets each post’s public URL, including existing links inherited from Jekyll. Add future news as Markdown in `src/content/news/`, with a title, date, and description. Add a link or a snapshot with alt text if available. Store snapshots in `src/assets/news/` and link to them from the Markdown front matter. Public article images stay under `public/images/`.
 
 Add Work entries as Markdown in `src/content/work/`. Set a title and optionally a period, link, summary, and snapshot with alt text in the front matter. Write the full project description in the Markdown body.
 

@@ -34,8 +34,11 @@ const news = defineCollection({
       link: z.string().startsWith("/").or(z.url()).optional(),
       description: z.string(),
       linkLabel: z.string().optional(),
-      image: image(),
-      imageAlt: z.string().min(1),
+      image: image().optional(),
+      imageAlt: z.string().min(1).optional(),
+    }).refine(({ image, imageAlt }) => !image || imageAlt, {
+      path: ["imageAlt"],
+      message: "Add alternative text for the news snapshot.",
     }),
 })
 

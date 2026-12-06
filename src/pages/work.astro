@@ -11,7 +11,7 @@ const projects = await Promise.all(work.map(async (project) => ({
 })))
 ---
 
-<Layout bodyLinkColor>
+<Layout>
   <MetaPage slot="head" title="Work" />
   <ul>
     {projects.length === 0 && (
