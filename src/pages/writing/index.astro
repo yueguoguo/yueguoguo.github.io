@@ -1,0 +1,25 @@
+---
+import BlogCard from "@/components/BlogCard.astro"
+import MetaPage from "@/components/MetaPage.astro"
+import Layout from "@/layouts/Layout.astro"
+import { getPosts } from "@/lib/content"
+
+const posts = await getPosts()
+---
+
+<Layout>
+  <MetaPage slot="head" title="Posts" />
+  <prose-content><h1>Posts</h1></prose-content>
+  <ul>
+    {posts.map((post) => <BlogCard post={post} />)}
+  </ul>
+</Layout>
+
+<style>
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+    margin-block-start: var(--space-s);
+  }
+</style>

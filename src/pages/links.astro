@@ -1,0 +1,15 @@
+---
+import MetaPage from "@/components/MetaPage.astro"
+import { SOCIALS } from "@/consts"
+import Layout from "@/layouts/Layout.astro"
+---
+
+<Layout>
+  <MetaPage slot="head" title="Links" />
+  <prose-content>
+    <h1>Links</h1>
+    <ul>
+      {SOCIALS.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+    </ul>
+  </prose-content>
+</Layout>

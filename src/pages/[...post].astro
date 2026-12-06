@@ -1,0 +1,64 @@
+---
+import MetaPost from "@/components/MetaPost.astro"
+import TableOfContents from "@/components/TableOfContents.astro"
+import Layout from "@/layouts/Layout.astro"
+import { getPosts } from "@/lib/content"
+import { formatDate } from "@/lib/utils"
+import { getEntries, render } from "astro:content"
+
+export async function getStaticPaths() {
+  const posts = await getPosts()
+  return posts.map((post) => ({
+    params: { post: post.data.path.slice(1, -1) },
+    props: { post },
+  }))
+}
+
+const { post } = Astro.props
+const { Content, headings } = await render(post)
+const authors = await getEntries(post.data.authors)
+const contents = headings.filter(({ depth }) => depth >= 2 && depth <= 4)
+---
+
+<Layout crumbs={[{ label: post.data.title, href: post.data.path }]}>
+  <MetaPost slot="head" post={post} />
+  {contents.length > 0 && <TableOfContents slot="toc" headings={contents} />}
+  <article>
+    <header>
+      <h1>{post.data.title}</h1>
+      <p class="post-meta">
+        {authors.map(({ data }, index) => <>{index > 0 && ", "}<a href="/">{data.name}</a></>)}
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+      </p>
+      <p>{post.data.description}</p>
+    </header>
+    {contents.length > 0 && <TableOfContents headings={contents} compact />}
+    <prose-content><Content /></prose-content>
+  </article>
+</Layout>
+
+<style>
+  header {
+    margin-block-end: var(--space-m);
+
+    h1 {
+      font-size: var(--step-3);
+      line-height: calc(var(--leading-offset) + 1em);
+      font-weight: var(--font-weight-medium);
+    }
+
+    p {
+      margin-block-start: var(--space-2xs);
+      color: var(--muted-foreground);
+    }
+  }
+
+  .post-meta {
+    font-size: var(--step--1);
+  }
+
+  .post-meta time::before {
+    content: "·";
+    margin-inline: var(--space-3xs);
+  }
+</style>

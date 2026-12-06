@@ -1,0 +1,38 @@
+---
+import { formatDate } from "@/lib/utils"
+
+type Props = { items: { date: Date; title: string; link: string }[] }
+const { items } = Astro.props
+---
+
+<ul>
+  {items.map(({ date, title, link }) => (
+    <li>
+      <time datetime={date.toISOString()}>{formatDate(date)}</time>
+      <a href={link}>{title}</a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  li {
+    display: grid;
+    align-items: baseline;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: var(--space-3xs) var(--space-xs);
+
+    @media (width < 32rem) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  time {
+    font-size: var(--step--1);
+    color: var(--muted-foreground);
+  }
+</style>

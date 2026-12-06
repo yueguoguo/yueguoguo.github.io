@@ -1,0 +1,12 @@
+---
+import MetaPage from "@/components/MetaPage.astro"
+import Layout from "@/layouts/Layout.astro"
+---
+
+<Layout>
+  <MetaPage slot="head" title="404" noindex />
+  <prose-content>
+    <h1>404</h1>
+    <p>This page does not exist. <a href="/writing/">Browse the writing archive</a> or <a href="/">return home</a>.</p>
+  </prose-content>
+</Layout>
