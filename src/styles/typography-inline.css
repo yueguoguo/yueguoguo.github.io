@@ -1,10 +1,5 @@
 prose-content {
-  a {
-    color: var(--foreground);
-  }
-
   :is(strong, b) {
-    color: var(--foreground);
     font-weight: 700;
   }
 

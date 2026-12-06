@@ -32,12 +32,12 @@ body {
 }
 
 a {
+  color: var(--accent-color);
   text-decoration: underline;
   text-decoration-thickness: max(1px, 0.0625em);
   text-decoration-skip-ink: none;
   text-underline-position: under;
   text-underline-offset: -0.06em;
-
 }
 
 prose-content {
