@@ -6,7 +6,7 @@
   --tracking-tight: -0.015em;
   --leading-offset: 0.65rem;
 
-  --prose-foreground: light-dark(#5c5c5c, #bdbdbd);
+  --prose-foreground: light-dark(#707070, #bdbdbd);
   --prose-marker:     color-mix(in oklab, var(--foreground) 30%, transparent);
 
   --measure: 40rem;
