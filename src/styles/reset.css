@@ -56,13 +56,14 @@ pre {
   font-size: 1em;
 }
 
-small {
-  font-size: 80%;
+small,
+font {
+  font-size: inherit;
 }
 
 sub,
 sup {
-  font-size: 75%;
+  font-size: inherit;
   line-height: 0;
   position: relative;
   vertical-align: baseline;

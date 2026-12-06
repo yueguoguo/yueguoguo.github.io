@@ -22,7 +22,8 @@ export const ecOptions: SatteriExpressiveCodeOptions = {
     },
   },
   styleOverrides: {
-    codeFontSize: "var(--step--1)",
+    codeFontSize: "var(--text-size)",
+    uiFontSize: "var(--text-size)",
     codeFontFamily: "var(--font-mono)",
     codeBackground: "color-mix(in oklab, var(--muted) 25%, transparent)",
     borderColor: "var(--border)",

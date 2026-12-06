@@ -20,7 +20,6 @@ const { headings, compact = false } = Astro.props
   nav {
     max-block-size: calc(100svh - var(--page-offset-top) - var(--page-offset-bottom));
     overflow-y: auto;
-    font-size: var(--step--1);
 
     &.compact {
       display: none;
@@ -39,7 +38,7 @@ const { headings, compact = false } = Astro.props
 
   summary {
     cursor: pointer;
-    font-weight: var(--font-weight-medium);
+    font-weight: 700;
   }
 
   ul {

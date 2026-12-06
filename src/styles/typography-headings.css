@@ -1,7 +1,7 @@
 prose-content {
   :is(h1, h2, h3, h4, h5, h6) {
     margin-block: 1.5em 0.5em;
-    font-weight: var(--font-weight-medium);
+    font-weight: 700;
     line-height: calc(var(--leading-offset) + 1em);
     color: var(--foreground);
     text-wrap: balance;
@@ -15,7 +15,6 @@ prose-content {
     [data-heading-anchor] {
       margin-inline-start: 0.5ch;
       color: var(--muted-foreground);
-      text-decoration-line: none;
       opacity: 0;
 
       &::before {
@@ -36,25 +35,5 @@ prose-content {
         opacity: 1;
       }
     }
-  }
-
-  h1 {
-    font-size: var(--step-3);
-  }
-
-  h2 {
-    font-size: var(--step-2);
-  }
-
-  h3 {
-    font-size: var(--step-1);
-  }
-
-  h4 {
-    font-size: var(--step-0);
-  }
-
-  :is(h5, h6) {
-    font-size: var(--step--1);
   }
 }

@@ -1,12 +1,11 @@
 prose-content {
   a {
-    --underline: var(--muted-foreground);
     color: var(--foreground);
   }
 
   :is(strong, b) {
     color: var(--foreground);
-    font-weight: var(--font-weight-medium);
+    font-weight: 700;
   }
 
   :is(em, i) {
@@ -15,7 +14,6 @@ prose-content {
 
   :where(code) {
     font-family: var(--font-mono);
-    font-size: 0.9em;
     padding: 0.1em 0.3em;
     border-radius: var(--radius-sm);
     background-color: color-mix(in oklab, var(--muted) 60%, transparent);
@@ -35,7 +33,6 @@ prose-content {
   kbd {
     display: inline-block;
     font-family: var(--font-mono);
-    font-size: var(--step--1);
     line-height: 1;
     vertical-align: middle;
     padding: 0.25em 0.4em;

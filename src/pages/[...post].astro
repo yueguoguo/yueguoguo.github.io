@@ -42,19 +42,14 @@ const contents = headings.filter(({ depth }) => depth >= 2 && depth <= 4)
     margin-block-end: var(--space-m);
 
     h1 {
-      font-size: var(--step-3);
       line-height: calc(var(--leading-offset) + 1em);
-      font-weight: var(--font-weight-medium);
+      font-weight: 700;
     }
 
     p {
       margin-block-start: var(--space-2xs);
       color: var(--muted-foreground);
     }
-  }
-
-  .post-meta {
-    font-size: var(--step--1);
   }
 
   .post-meta time::before {

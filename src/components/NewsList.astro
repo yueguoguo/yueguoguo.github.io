@@ -11,10 +11,12 @@ const { items } = Astro.props
   {items.map(({ date, title, link, description, image, imageAlt }) => (
     <li>
       <article>
-        <Image src={image} alt={imageAlt} widths={[360, 600, 1000, 1200]} sizes="(min-width: 64rem) 46vw, (min-width: 48rem) 44rem, calc(100vw - 2rem)" />
-        <time datetime={date.toISOString()}>{formatDate(date)}</time>
-        <h2><a href={link}>{title}</a></h2>
-        <p>{description}</p>
+        <Image src={image} alt={imageAlt} widths={[240, 400, 600]} sizes="(min-width: 64rem) 14vw, 28vw" />
+        <div>
+          <time datetime={date.toISOString()}>{formatDate(date)}</time>
+          <h2>{link ? <a href={link}>{title}</a> : title}</h2>
+          <p>{description}</p>
+        </div>
       </article>
     </li>
   ))}
@@ -33,7 +35,9 @@ const { items } = Astro.props
 
   article {
     display: grid;
-    gap: var(--space-3xs);
+    grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+    align-items: start;
+    gap: var(--space-xs);
   }
 
   img {
@@ -41,22 +45,17 @@ const { items } = Astro.props
     width: 100%;
     height: auto;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-    margin-block-end: var(--space-2xs);
   }
 
   time {
-    font-size: var(--step--1);
     color: var(--muted-foreground);
   }
 
   h2 {
-    font-size: var(--step-1);
-    font-weight: var(--font-weight-medium);
-    line-height: calc(var(--leading-offset) + 1em);
+    font-weight: 700;
   }
 
   p {
-    color: var(--muted-foreground);
+    margin-block-start: var(--space-3xs);
   }
 </style>

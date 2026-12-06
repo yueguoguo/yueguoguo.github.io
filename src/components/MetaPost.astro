@@ -16,9 +16,7 @@ const authors = await getEntries(post.data.authors)
 const authorNames = authors.map((author) => author.data.name)
 const url = new URL(Astro.url.pathname, base)
 const canonical = new URL(canonicalPath ?? Astro.url.pathname, base)
-const ogImage = image
-  ? new URL(image.src, base)
-  : new URL(SITE.defaultPostImage, base)
+const ogImage = image ? new URL(image.src, base) : undefined
 ---
 
 <title>{pageTitle(title)}</title>
@@ -31,14 +29,12 @@ const ogImage = image
 <meta property="og:url" content={url}>
 <meta property="og:site_name" content={SITE.title}>
 <meta property="og:locale" content={SITE.locale.replace("-", "_")}>
-<meta property="og:image" content={ogImage}>
-<meta property="og:image:alt" content={title}>
+{ogImage && <meta property="og:image" content={ogImage} />}
 
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"}>
 <meta name="twitter:title" content={title}>
 <meta name="twitter:description" content={description}>
-<meta name="twitter:image" content={ogImage}>
-<meta name="twitter:image:alt" content={title}>
+{ogImage && <meta name="twitter:image" content={ogImage} />}
 {authorNames.length > 0 && (
     <meta name="twitter:creator" content={authorNames.join(", ")} />
   )}

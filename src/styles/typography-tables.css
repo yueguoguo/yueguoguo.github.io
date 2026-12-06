@@ -10,7 +10,6 @@ prose-content {
     max-inline-size: fit-content;
     margin-inline: auto;
     overflow-x: auto;
-    font-size: var(--step--1);
 
     thead {
       border-block-end: 1.5px solid var(--table-border);

@@ -6,7 +6,6 @@ const authors = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/authors" }),
   schema: z.object({
     name: z.string(),
-    avatar: z.string().startsWith("/"),
     bio: z.string(),
   }),
 })
@@ -32,7 +31,7 @@ const news = defineCollection({
     z.object({
       date: z.coerce.date(),
       title: z.string(),
-      link: z.string().startsWith("/").or(z.url()),
+      link: z.string().startsWith("/").or(z.url()).optional(),
       description: z.string(),
       image: image(),
       imageAlt: z.string().min(1),
