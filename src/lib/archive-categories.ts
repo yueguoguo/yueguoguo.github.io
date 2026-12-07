@@ -8,4 +8,5 @@ export const workCategories = {
   research: "Research",
   "open-source": "Open source",
   books: "Books",
+  patents: "Patents",
 } as const
