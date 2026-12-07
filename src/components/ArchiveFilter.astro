@@ -97,22 +97,16 @@ const options = [["all", "All"], ...Object.entries(categories)]
         }
       }
 
-      this.addEventListener("click", (event) => {
-        const control = (event.target as HTMLElement).closest<HTMLElement>("[data-filter-value], [data-filter-link]")
-        if (!control || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      options.addEventListener("click", (event) => {
+        const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-filter-value]")
+        if (!button) return
 
-        event.preventDefault()
-        const fromEntry = control.hasAttribute("data-filter-link")
         const url = new URL(location.href)
-        const value = control.dataset.filterValue ?? control.dataset.filterLink ?? "all"
+        const value = button.dataset.filterValue ?? "all"
         if (value === "all") url.searchParams.delete("topic")
         else url.searchParams.set("topic", value)
         if (url.href !== location.href) history.pushState(history.state, "", url)
         applyFilter()
-        if (fromEntry) {
-          setMenuOpen(true)
-          toggle.focus()
-        }
       }, { signal })
 
       window.addEventListener("popstate", applyFilter, { signal })
