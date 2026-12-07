@@ -1,4 +1,4 @@
 ---
 name: "Le Zhang"
-bio: "I lead a Data Science and AI team at AMD, building machine learning tools and platforms for CPU and GPU products."
+bio: "I lead the Data Science and AI team at AMD Singapore. We build machine learning, AI, and data tools and platforms for AMD hardware development."
 ---

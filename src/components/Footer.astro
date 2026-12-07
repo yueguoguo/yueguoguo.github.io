@@ -1,14 +1,27 @@
 ---
 import { SITE } from "@/consts"
+
+type Props = { note?: string }
+const { note } = Astro.props
 ---
 
 <footer>
   <p>&copy; {new Date().getFullYear()} {SITE.title}</p>
+  {note && <p class="note">{note}</p>}
 </footer>
 
 <style>
   footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-3xs) var(--space-s);
     margin-block: var(--space-xs) var(--page-offset-bottom);
     color: var(--muted-foreground);
+  }
+
+  .note {
+    flex: 1 1 22rem;
+    color: var(--gray-10);
   }
 </style>

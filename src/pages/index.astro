@@ -10,13 +10,14 @@ if (!author) throw new Error("Missing Le Zhang author profile")
 const { github, linkedin, scholar, email, rss } = SOCIALS
 ---
 
-<Layout>
+<Layout footerNote="Views are my own and do not represent my employer or affiliations.">
   <MetaPage slot="head" />
   <prose-content>
     <p>
-      I’m {author.data.name}. {author.data.bio}
+      I’m {author.data.name} (he/him). {author.data.bio}
       Over on <a href="/work/">Work</a>, you’ll find my
       <a href="/work/?topic=research">research</a>,
+      <a href="/work/?topic=books">books</a>,
       <a href="/work/?topic=open-source">open-source projects</a>, and
       <a href="/work/?topic=patents">patents</a>.
     </p>

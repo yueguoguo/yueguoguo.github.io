@@ -20,9 +20,12 @@ import MetaHead from "@/components/MetaHead.astro"
 import Sidebar from "@/components/Sidebar.astro"
 import { SITE } from "@/consts"
 
-type Props = { crumbs?: { label: string; href: string }[] }
+type Props = {
+  crumbs?: { label: string; href: string }[]
+  footerNote?: string
+}
 
-const { crumbs } = Astro.props
+const { crumbs, footerNote } = Astro.props
 ---
 
 <html lang={SITE.locale} dir={SITE.dir}>
@@ -43,7 +46,7 @@ const { crumbs } = Astro.props
       </page-header>
       <page-content>
         <main><slot /></main>
-        <page-footer><Footer /></page-footer>
+        <page-footer><Footer note={footerNote} /></page-footer>
       </page-content>
     </page-grid>
   </body>
