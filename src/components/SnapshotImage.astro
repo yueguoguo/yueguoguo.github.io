@@ -7,18 +7,20 @@ type Props = {
   alt: string
   widths?: number[]
   sizes?: string
+  class?: string
 }
 
 const {
   image,
   alt,
+  class: className,
   widths = [360, 640, 960, 1200],
   sizes = "(min-width: 42rem) 40rem, calc(100vw - 2rem)",
 } = Astro.props
 const fullSize = await getImage({ src: image, format: image.format })
 ---
 
-<a class="snapshot" href={fullSize.src} aria-label={`View full-size image. ${alt}`}>
+<a class:list={["snapshot", className]} href={fullSize.src} aria-label={`View full-size image. ${alt}`}>
   <Image src={image} {alt} {widths} {sizes} />
 </a>
 

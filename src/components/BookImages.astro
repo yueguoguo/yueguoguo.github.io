@@ -3,60 +3,64 @@ import SnapshotImage from "@/components/SnapshotImage.astro"
 import type { CollectionEntry } from "astro:content"
 
 type Props = NonNullable<CollectionEntry<"work">["data"]["bookImages"]>
-const { covers, preface } = Astro.props
+const { covers, label } = Astro.props
 ---
 
-<figure
-  class:list={["book-images", { "with-preface": preface, "cover-pair": !preface }]}
-  aria-label={preface ? "Book cover and preface excerpt" : "English and Chinese book covers"}
->
-  {covers.map(({ image, alt }) => (
+<figure class="book-images" aria-label={label}>
+  {covers.map(({ image, alt, presentation }) => (
     <SnapshotImage
       {image}
       {alt}
+      class={presentation}
       widths={[240, 360, 640]}
-      sizes={preface ? "13rem" : "(min-width: 32rem) 14rem, 45vw"}
+      sizes="(min-width: 32rem) 14rem, 45vw"
     />
   ))}
-  {preface && (
-    <SnapshotImage
-      image={preface.image}
-      alt={preface.alt}
-      widths={[360, 640]}
-      sizes="(min-width: 32rem) 26rem, calc(100vw - 2rem)"
-    />
-  )}
 </figure>
 
 <style>
   .book-images {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
     gap: var(--space-s-m);
-  }
-
-  .cover-pair {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     max-inline-size: 29rem;
   }
 
-  .cover-pair :global(img) {
+  .book-images :global(img) {
     aspect-ratio: 2 / 3;
     object-fit: contain;
     object-position: center top;
   }
 
-  .with-preface {
-    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
-  }
-
-  @media (width < 32rem) {
-    .with-preface {
-      grid-template-columns: minmax(0, 1fr);
+  @supports (transform: scale(tan(atan2(1px, 1px)))) {
+    .book-images > :global(.zh-recommender-cover) {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      container-type: inline-size;
+      overflow: hidden;
+      border-radius: var(--radius-sm);
     }
 
-    .with-preface > :global(:first-child) {
-      max-inline-size: 13rem;
+    /* Map the four front-cover corners in the 370 × 500 source to a
+       320 × 480 rectangle, then scale the result to this column. */
+    .book-images :global(.zh-recommender-cover img) {
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 370px;
+      max-width: none;
+      height: 500px;
+      aspect-ratio: auto;
+      object-fit: fill;
+      border: 0;
+      border-radius: 0;
+      transform-origin: top left;
+      transform: scale(tan(atan2(100cqw, 320px))) matrix3d(
+        0.89144936901, -0.07503011347, 0, -0.00030522367,
+        0.00187279279, 0.99727525822, 0, 0.00000585248,
+        0, 0, 1, 0,
+        -41.02914448819, -8.51591787896, 0, 1
+      );
     }
   }
 </style>
