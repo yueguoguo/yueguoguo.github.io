@@ -3,25 +3,19 @@ import type { ImageMetadata } from "astro"
 import { getImage, Image } from "astro:assets"
 
 type Props = {
-  title: string
-  link?: string
   image?: ImageMetadata
   imageAlt?: string
   tags?: string[]
-  heading?: "h2" | "h3"
 }
 
-const { title, link, image, imageAlt, tags, heading: Heading = "h2" } = Astro.props
+const { image, imageAlt, tags } = Astro.props
 const fullSize = image && await getImage({ src: image, format: image.format })
 ---
 
 <li data-archive-tags={tags?.join(" ")}>
   <article>
-    <header>
-      <slot name="meta" />
-      <Heading>{link ? <a href={link}>{title}</a> : title}</Heading>
-    </header>
-    <slot name="intro" />
+    <slot name="meta" />
+    <slot />
     {image && fullSize && (
       <a class="snapshot" href={fullSize.src} aria-label={`View full-size image. ${imageAlt ?? ""}`}>
         <Image
@@ -32,7 +26,6 @@ const fullSize = image && await getImage({ src: image, format: image.format })
         />
       </a>
     )}
-    <slot />
   </article>
 </li>
 
@@ -48,11 +41,6 @@ const fullSize = image && await getImage({ src: image, format: image.format })
     grid-template-columns: minmax(0, 1fr);
     max-inline-size: var(--measure);
     overflow-wrap: anywhere;
-  }
-
-  header {
-    display: grid;
-    gap: var(--space-3xs);
   }
 
   .snapshot {

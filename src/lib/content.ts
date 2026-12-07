@@ -10,6 +10,5 @@ export async function getPosts() {
 
 export async function getNews() {
   const news = await getCollection("news")
-  return news.map(({ data }) => data)
-    .sort((a, b) => b.date.getTime() - a.date.getTime())
+  return news.sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
 }

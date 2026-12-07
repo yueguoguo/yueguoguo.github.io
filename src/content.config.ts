@@ -36,9 +36,8 @@ const news = defineCollection({
     z.object({
       date: z.coerce.date(),
       datePrecision: z.literal("month").optional(),
-      title: z.string(),
       link: z.string().startsWith("/").or(z.url()).optional(),
-      description: z.string(),
+      description: z.string().optional(),
       linkLabel: z.string().optional(),
       image: image().optional(),
       imageAlt: z.string().min(1).optional(),
@@ -52,11 +51,9 @@ const work = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/work" }),
   schema: ({ image }) =>
     z.object({
-      title: z.string(),
       period: z.string().optional(),
       categories: z.array(z.enum(workCategoriesKeys)).optional(),
       summary: z.string().optional(),
-      link: z.string().startsWith("/").or(z.url()).optional(),
       image: image().optional(),
       imageAlt: z.string().min(1).optional(),
     }).refine(({ image, imageAlt }) => !image || imageAlt, {

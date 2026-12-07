@@ -23,18 +23,20 @@ const categories = Object.fromEntries(Object.entries(workCategories).filter(([to
   <ArchiveFilter label="Topics" {categories}>
     <ul>
       {projects.length === 0 && (
-        <SnapshotEntry title="Project title">
+        <SnapshotEntry>
           <prose-content>
             <p>Add a short overview of the project and your role.</p>
             <p>Describe what you built, how you approached it, and what came out of the work.</p>
           </prose-content>
         </SnapshotEntry>
       )}
-      {projects.map(({ title, link, image, imageAlt, period, summary, categories: tags, Content }) => (
-        <SnapshotEntry {title} {link} {image} {imageAlt} tags={tags ?? []}>
+      {projects.map(({ image, imageAlt, period, summary, categories: tags, Content }) => (
+        <SnapshotEntry {image} {imageAlt} tags={tags ?? []}>
           {period && <p slot="meta" class="period">{period}</p>}
-          {summary && <prose-content slot="intro"><p>{summary}</p></prose-content>}
-          <prose-content><Content /></prose-content>
+          <prose-content>
+            {summary && <p>{summary}</p>}
+            <Content />
+          </prose-content>
         </SnapshotEntry>
       ))}
     </ul>

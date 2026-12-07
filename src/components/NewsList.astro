@@ -1,11 +1,15 @@
 ---
 import SnapshotEntry from "@/components/SnapshotEntry.astro"
 import { formatMonthDay } from "@/lib/utils"
-import type { CollectionEntry } from "astro:content"
+import { render, type CollectionEntry } from "astro:content"
 
-type Props = { items: CollectionEntry<"news">["data"][] }
+type Props = { items: CollectionEntry<"news">[] }
 const { items } = Astro.props
-const archive = Map.groupBy(items, ({ date }) => date.getUTCFullYear())
+const news = await Promise.all(items.map(async (item) => ({
+  ...item.data,
+  ...(await render(item)),
+})))
+const archive = Map.groupBy(news, ({ date }) => date.getUTCFullYear())
 ---
 
 <div class="year-archive">
@@ -13,18 +17,21 @@ const archive = Map.groupBy(items, ({ date }) => date.getUTCFullYear())
     <section aria-labelledby={`news-${year}`}>
       <h2 id={`news-${year}`}>{year}</h2>
       <ul>
-        {entries.map(({ date, datePrecision, title, link, linkLabel, description, image, imageAlt }) => (
-          <SnapshotEntry {title} {link} {image} {imageAlt} heading="h3">
+        {entries.map(({ date, datePrecision, link, linkLabel, description, image, imageAlt, Content }) => (
+          <SnapshotEntry {image} {imageAlt}>
             <time slot="meta" datetime={datePrecision === "month" ? date.toISOString().slice(0, 7) : date.toISOString().slice(0, 10)}>
               {datePrecision === "month"
                 ? date.toLocaleDateString("en-US", { month: "long", timeZone: "UTC" })
                 : formatMonthDay(date)}
             </time>
-            <prose-content slot="intro">
-              <p>
-                {description}
-                {link && <> <a href={link}>{linkLabel ?? "Read more"}</a>.</>}
-              </p>
+            <prose-content>
+              {(description || link) && (
+                <p>
+                  {description}
+                  {link && <> <a href={link}>{linkLabel ?? "Read more"}</a>.</>}
+                </p>
+              )}
+              <Content />
             </prose-content>
           </SnapshotEntry>
         ))}
