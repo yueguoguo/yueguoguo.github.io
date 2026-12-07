@@ -54,14 +54,6 @@ const work = defineCollection({
       period: z.string().optional(),
       categories: z.array(z.enum(workCategoriesKeys)).optional(),
       summary: z.string().optional(),
-      bookImages: z.object({
-        label: z.string().min(1),
-        covers: z.array(z.object({
-          image: image(),
-          alt: z.string().min(1),
-          presentation: z.literal("zh-recommender-cover").optional(),
-        })).min(1).max(2),
-      }).optional(),
       image: image().optional(),
       imageAlt: z.string().min(1).optional(),
     }).refine(({ image, imageAlt }) => !image || imageAlt, {
