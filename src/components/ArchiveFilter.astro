@@ -9,14 +9,16 @@ const options = [["all", "All"], ...Object.entries(categories)]
 ---
 
 <filter-archive>
-  <details class="filter" data-filter-menu hidden>
-    <summary>{label}<span data-filter-selection></span></summary>
-    <div class="options" role="group" aria-label={label}>
+  <div class="filter" data-filter-menu hidden>
+    <button type="button" class="trigger" aria-expanded="false" aria-controls="archive-options" data-filter-toggle>
+      {label}<span data-filter-selection></span>
+    </button>
+    <div id="archive-options" class="options" role="group" aria-label={label} hidden>
       {options.map(([value, name]) => (
         <button type="button" data-filter-value={value} aria-pressed={value === "all"}>{name}</button>
       ))}
     </div>
-  </details>
+  </div>
   <slot />
 </filter-archive>
 
@@ -26,43 +28,35 @@ const options = [["all", "All"], ...Object.entries(categories)]
   }
 
   .filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--space-s);
     margin-block-end: var(--space-xs);
     color: var(--muted-foreground);
   }
 
-  summary {
-    width: fit-content;
-    list-style: none;
+  .filter button {
+    min-block-size: 44px;
     cursor: pointer;
+  }
+
+  .trigger,
+  .filter button:is(:hover, :focus-visible, [aria-pressed="true"]) {
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
 
-  summary::-webkit-details-marker {
+  .filter button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+    color: var(--foreground);
+  }
+
+  .trigger[aria-expanded="true"] [data-filter-selection] {
     display: none;
   }
 
-  summary,
-  .options button {
-    min-block-size: 44px;
-    align-content: center;
-  }
-
   .options {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: var(--space-s);
-  }
-
-  .options button {
-    cursor: pointer;
-  }
-
-  summary:is(:hover, :focus-visible),
-  .options button:is(:hover, :focus-visible, [aria-pressed="true"]) {
-    color: var(--foreground);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+    display: contents;
   }
 </style>
 
@@ -71,14 +65,23 @@ const options = [["all", "All"], ...Object.entries(categories)]
     private controller?: AbortController
 
     connectedCallback() {
-      const menu = this.querySelector<HTMLDetailsElement>("[data-filter-menu]")
+      const menu = this.querySelector<HTMLElement>("[data-filter-menu]")
+      const toggle = menu?.querySelector<HTMLButtonElement>("[data-filter-toggle]")
+      const options = menu?.querySelector<HTMLElement>("#archive-options")
       const selection = this.querySelector("[data-filter-selection]")
-      if (!menu || !selection) return
+      if (!menu || !selection || !toggle || !options) return
 
       const buttons = [...this.querySelectorAll<HTMLButtonElement>("[data-filter-value]")]
       const entries = [...this.querySelectorAll<HTMLElement>("[data-archive-tags]")]
       this.controller = new AbortController()
       const { signal } = this.controller
+
+      const setMenuOpen = (open: boolean) => {
+        options.hidden = !open
+        toggle.setAttribute("aria-expanded", String(open))
+      }
+
+      toggle.addEventListener("click", () => setMenuOpen(options.hasAttribute("hidden")), { signal })
 
       const applyFilter = () => {
         const requested = new URLSearchParams(location.search).get("topic")
@@ -107,8 +110,10 @@ const options = [["all", "All"], ...Object.entries(categories)]
         else url.searchParams.set("topic", value)
         if (url.href !== location.href) history.pushState(history.state, "", url)
         applyFilter()
-        menu.open = false
-        menu.querySelector("summary")?.focus({ preventScroll: !fromEntry })
+        if (fromEntry) {
+          setMenuOpen(true)
+          toggle.focus()
+        }
       }, { signal })
 
       window.addEventListener("popstate", applyFilter, { signal })

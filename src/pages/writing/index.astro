@@ -24,12 +24,18 @@ const categories = Object.fromEntries(Object.entries(postCategories).filter(([to
   <ArchiveFilter label="Topics" {categories}>
     <year-archive aria-label="Posts by year">
       {[...archive].map(([year, entries]) => (
-        <details open>
-          <summary>{year}</summary>
-          <ul>
-            {entries.map((post) => <BlogCard {post} />)}
-          </ul>
-        </details>
+        <section data-year-section>
+          <button type="button" class="year-label" aria-expanded="true" aria-controls={`posts-${year}`} disabled>
+            {year}
+          </button>
+          <div class="year-panel" id={`posts-${year}`}>
+            <div class="year-content">
+              <ul>
+                {entries.map((post) => <BlogCard {post} />)}
+              </ul>
+            </div>
+          </div>
+        </section>
       ))}
     </year-archive>
   </ArchiveFilter>
@@ -40,36 +46,57 @@ const categories = Object.fromEntries(Object.entries(postCategories).filter(([to
     display: block;
   }
 
-  details + details {
+  section + section {
     margin-block-start: var(--space-2xs);
   }
 
-  details[open] + details {
-    margin-block-start: var(--space-m);
-  }
-
-  summary {
+  .year-label {
     display: block;
-    width: fit-content;
     min-block-size: 44px;
-    align-content: center;
-    cursor: pointer;
     color: var(--muted-foreground);
   }
 
-  summary::-webkit-details-marker {
-    display: none;
+  .year-label:not(:disabled) {
+    cursor: pointer;
   }
 
-  summary:is(:hover, :focus-visible),
-  details[open] > summary {
+  .year-label:is(:hover, :focus-visible, [aria-expanded="true"]) {
     color: var(--foreground);
+  }
+
+  .year-panel {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+
+  .year-content {
+    min-block-size: 0;
+    overflow: clip;
+    overflow-clip-margin: 0.3rem;
+  }
+
+  .year-label[aria-expanded="false"] + .year-panel {
+    grid-template-rows: 0fr;
+  }
+
+  .year-panel[inert] {
+    visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    year-archive[data-ready] .year-panel {
+      transition: grid-template-rows 320ms ease, visibility 0s;
+    }
+
+    year-archive[data-ready] .year-panel[inert] {
+      transition: grid-template-rows 320ms ease, visibility 0s 320ms;
+    }
   }
 
   ul {
     display: grid;
     gap: var(--space-s);
-    padding-block: var(--space-3xs);
+    padding-block: var(--space-3xs) var(--space-xs);
   }
 </style>
 
@@ -78,61 +105,82 @@ const categories = Object.fromEntries(Object.entries(postCategories).filter(([to
     private controller?: AbortController
 
     connectedCallback() {
-      const years = [...this.querySelectorAll<HTMLDetailsElement>(":scope > details")]
+      const years = [...this.querySelectorAll<HTMLElement>("[data-year-section]")].map((section) => ({
+        section,
+        button: section.querySelector<HTMLButtonElement>("button")!,
+        panel: section.querySelector<HTMLElement>(".year-panel")!,
+      }))
       if (!years.length) return
 
       this.controller = new AbortController()
       const { signal } = this.controller
-      let visibleYears: HTMLDetailsElement[] = []
-      let opened = new Set<HTMLDetailsElement>()
+      let visibleYears = years
       let frame = 0
+      let lastScroll = window.scrollY
 
-      const openYear = (year: HTMLDetailsElement) => {
-        year.open = true
-        opened.add(year)
+      const setExpanded = (year: (typeof years)[number], expanded: boolean) => {
+        year.button.setAttribute("aria-expanded", String(expanded))
+        year.panel.inert = !expanded
       }
 
-      const revealOnScroll = () => {
+      const isExpanded = (year: (typeof years)[number]) => !year.panel.inert
+
+      const updateYears = () => {
         frame = 0
-        const headerOffset = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
-        const next = visibleYears.find((year) => {
-          if (opened.has(year) || year.open) return false
-          const top = year.getBoundingClientRect().top
-          return top >= headerOffset && top < window.innerHeight * 0.82
-        })
-        if (next) openYear(next)
+        const scroll = window.scrollY
+        const towardOlder = scroll >= lastScroll
+        lastScroll = scroll
+
+        const viewport = window.innerHeight
+        const header = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
+        const yearsInView = visibleYears.map((year) => ({
+          year,
+          bounds: year.section.getBoundingClientRect(),
+        }))
+
+        // Wait until a year is out of view before shrinking it. Scroll anchoring
+        // keeps the visible article in place when a section above gets shorter.
+        for (const { year, bounds } of yearsInView) {
+          if (!isExpanded(year) || year.section.contains(document.activeElement)) continue
+          if (bounds.bottom < header - 24 || bounds.top > viewport + 48) setExpanded(year, false)
+        }
+
+        const candidates = yearsInView.filter(({ year, bounds }) =>
+          !isExpanded(year) && bounds.bottom > header + 12 && bounds.top < viewport * 0.8,
+        )
+        const next = towardOlder ? candidates[0] : candidates.at(-1)
+        if (next) setExpanded(next.year, true)
       }
 
-      // Short filtered archives can fit entirely on screen. In that case, keep
-      // opening years until scrolling is available or all results are visible.
       const fillViewport = () => {
         for (const year of visibleYears) {
           if (document.documentElement.scrollHeight > window.innerHeight + 1) break
-          if (!opened.has(year) && !year.open) openYear(year)
+          setExpanded(year, true)
         }
       }
 
       const reset = () => {
-        visibleYears = years.filter((year) => {
-          year.hidden = !year.querySelector("[data-archive-tags]:not([hidden])")
-          return !year.hidden
+        this.removeAttribute("data-ready")
+        visibleYears = years.filter(({ section }) => {
+          section.hidden = !section.querySelector("[data-archive-tags]:not([hidden])")
+          return !section.hidden
         })
-        opened = new Set()
-        for (const year of years) year.open = false
-        if (visibleYears[0]) openYear(visibleYears[0])
+        for (const year of years) setExpanded(year, year === visibleYears[0])
         fillViewport()
+        // Commit the initial layout before enabling transitions.
+        this.getBoundingClientRect()
+        this.setAttribute("data-ready", "")
+        lastScroll = window.scrollY
       }
 
       for (const year of years) {
-        year.addEventListener("toggle", () => {
-          if (year.open) opened.add(year)
-        }, { signal })
+        year.button.disabled = false
+        year.button.addEventListener("click", () => setExpanded(year, !isExpanded(year)), { signal })
       }
-
       this.closest("filter-archive")?.addEventListener("archive-filter-change", reset, { signal })
       window.addEventListener("resize", fillViewport, { signal })
       window.addEventListener("scroll", () => {
-        if (!frame) frame = requestAnimationFrame(revealOnScroll)
+        if (!frame) frame = requestAnimationFrame(updateYears)
       }, { passive: true, signal })
       signal.addEventListener("abort", () => cancelAnimationFrame(frame), { once: true })
       reset()
