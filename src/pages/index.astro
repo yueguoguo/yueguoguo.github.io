@@ -13,7 +13,13 @@ const { github, linkedin, scholar, email, rss } = SOCIALS
 <Layout>
   <MetaPage slot="head" />
   <prose-content>
-    <p>I’m {author.data.name}. {author.data.bio}</p>
+    <p>
+      I’m {author.data.name}. {author.data.bio}
+      Over on <a href="/work/">Work</a>, you’ll find my
+      <a href="/work/?topic=research">research</a>,
+      <a href="/work/?topic=open-source">open-source projects</a>, and
+      <a href="/work/?topic=patents">patents</a>.
+    </p>
     <p>
       On thinkloud, I write about applied AI, system design, and how teams make
       decisions. My PhD research focused on memory design for hardware security,
