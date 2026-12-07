@@ -95,7 +95,6 @@ const options = [["all", "All"], ...Object.entries(categories)]
           const tags = entry.dataset.archiveTags?.split(" ") ?? []
           entry.hidden = value !== "all" && !tags.includes(value)
         }
-        this.dispatchEvent(new Event("archive-filter-change"))
       }
 
       this.addEventListener("click", (event) => {

@@ -22,258 +22,41 @@ const categories = Object.fromEntries(Object.entries(postCategories).filter(([to
 <Layout>
   <MetaPage slot="head" title="Posts" />
   <ArchiveFilter label="Topics" {categories}>
-    <year-archive aria-label="Posts by year">
+    <div class="archive">
       {[...archive].map(([year, entries]) => (
-        <section data-year-section>
-          <button type="button" class="year-label" aria-expanded="true" aria-controls={`posts-${year}`} disabled>
-            {year}
-          </button>
-          <div class="year-panel" id={`posts-${year}`}>
-            <div class="year-content">
-              <ul>
-                {entries.map((post) => <BlogCard {post} />)}
-              </ul>
-            </div>
-          </div>
+        <section aria-labelledby={`posts-${year}`}>
+          <h2 id={`posts-${year}`}>{year}</h2>
+          <ul>
+            {entries.map((post) => <BlogCard {post} />)}
+          </ul>
         </section>
       ))}
-    </year-archive>
+    </div>
   </ArchiveFilter>
 </Layout>
 
 <style>
-  year-archive {
-    display: block;
-  }
-
-  year-archive[data-ready] {
-    /* Leave room to scroll the last year into the reading area. */
-    padding-block-end: max(0px, calc(100svh - var(--bar-nav-height, 0px) - 7rem));
-  }
-
-  :global(html):has(year-archive[data-anchor-adjusting]) {
-    overflow-anchor: none;
-  }
-
-  section + section {
-    margin-block-start: var(--space-2xs);
-  }
-
-  .year-label {
-    display: block;
-    min-block-size: 44px;
-    color: var(--muted-foreground);
-  }
-
-  .year-label:not(:disabled) {
-    cursor: pointer;
-  }
-
-  .year-label:is(:hover, :focus-visible, [aria-expanded="true"]) {
-    color: var(--foreground);
-  }
-
-  .year-panel {
+  .archive {
     display: grid;
-    grid-template-rows: 1fr;
+    gap: var(--space-m);
   }
 
-  .year-content {
-    min-block-size: 0;
-    overflow: clip;
-    overflow-clip-margin: 0.3rem;
+  section:not(:has(li:not([hidden]))) {
+    display: none;
   }
 
-  .year-label[aria-expanded="false"] + .year-panel {
-    grid-template-rows: 0fr;
+  section:has(li:not([hidden])) ~ section:has(li:not([hidden])) {
+    border-block-start: 1px solid var(--border);
+    padding-block-start: var(--space-m);
   }
 
-  .year-panel[inert] {
-    visibility: hidden;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    year-archive[data-ready] .year-panel {
-      transition: grid-template-rows 320ms ease, visibility 0s;
-    }
-
-    year-archive[data-ready] .year-panel[inert] {
-      transition: grid-template-rows 320ms ease, visibility 0s 320ms;
-    }
+  h2 {
+    margin-block-end: var(--space-xs);
+    color: var(--muted-foreground);
   }
 
   ul {
     display: grid;
     gap: var(--space-s);
-    padding-block: var(--space-3xs) var(--space-xs);
   }
 </style>
-
-<script>
-  class YearArchive extends HTMLElement {
-    private controller?: AbortController
-
-    connectedCallback() {
-      const years = [...this.querySelectorAll<HTMLElement>("[data-year-section]")].map((section) => ({
-        section,
-        button: section.querySelector<HTMLButtonElement>("button")!,
-        panel: section.querySelector<HTMLElement>(".year-panel")!,
-      }))
-      if (!years.length) return
-
-      this.controller = new AbortController()
-      const { signal } = this.controller
-      type Year = (typeof years)[number]
-      let visibleYears = years
-      let active: Year | undefined
-      let frame = 0
-      let pending = false
-      let anchor: { panel: HTMLElement; height: number } | undefined
-
-      const releaseAnchor = () => {
-        anchorObserver.disconnect()
-        this.removeAttribute("data-anchor-adjusting")
-        anchor = undefined
-      }
-
-      const anchorObserver = new ResizeObserver(() => {
-        if (!anchor) return
-        const height = Math.round(anchor.panel.getBoundingClientRect().height)
-        const shift = height - anchor.height
-        anchor.height = height
-        if (shift) window.scrollBy({top: shift, behavior: "instant"})
-        if (height === 0) releaseAnchor()
-      })
-
-      const hasPanelMotion = () => years.some(({ panel }) =>
-        panel.getAnimations().some(({ playState }) => playState === "running"),
-      )
-
-      const selectYear = (next?: Year) => {
-        if (next === active) return
-
-        releaseAnchor()
-        if (next) this.setAttribute("data-anchor-adjusting", "")
-
-        // Preserve the incoming heading's position while the preceding year
-        // shrinks. Opening a year below it can otherwise move the scroll anchor.
-        if (active && next && visibleYears.indexOf(next) > visibleYears.indexOf(active)) {
-          const height = Math.round(active.panel.getBoundingClientRect().height)
-          if (height > 0) {
-            anchor = { panel: active.panel, height }
-            anchorObserver.observe(active.panel)
-          }
-        }
-
-        if (active?.panel.contains(document.activeElement)) {
-          active.button.focus({ preventScroll: true })
-        }
-        for (const year of years) {
-          const expanded = year === next
-          year.button.setAttribute("aria-expanded", String(expanded))
-          year.panel.inert = !expanded
-        }
-        active = next
-        if (!anchor && !hasPanelMotion()) releaseAnchor()
-      }
-
-      const updateYears = () => {
-        frame = 0
-        pending = false
-        if (window.scrollY <= 1) {
-          selectYear()
-          return
-        }
-        if (!visibleYears.length) return
-
-        const header = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
-        if (!active) {
-          const firstNearViewport = visibleYears.find((year) =>
-            year.button.getBoundingClientRect().bottom > header,
-          )
-          selectYear(firstNearViewport ?? visibleYears.at(-1))
-          return
-        }
-
-        // Recheck after the heights settle, including if the scroll reached
-        // the bottom during the transition and no further scroll event fires.
-        if (hasPanelMotion()) {
-          pending = true
-          return
-        }
-
-        const readingLine = header + (window.innerHeight - header) * 0.42
-        const index = visibleYears.indexOf(active)
-        const activeHeight = active.panel.getBoundingClientRect().height
-        const positions = visibleYears.map((year, yearIndex) => {
-          const top = year.button.getBoundingClientRect().top
-          const closedTop = top + window.scrollY - (yearIndex > index ? activeHeight : 0)
-          // Near the start of the archive, keep enough scroll offset to
-          // preserve this heading's position after an earlier panel closes.
-          const scrollOffset = 24 + yearIndex * 16
-          return { year, top, trigger: Math.min(readingLine, closedTop - scrollOffset) }
-        })
-        const current = positions[index]
-        const reached = ({ top, trigger }: (typeof positions)[number]) => top <= trigger
-
-        if (index > 0 && current.top > current.trigger + 14) {
-          const previous = current.top <= current.trigger + 72
-            ? positions[index - 1]
-            : positions.slice(0, index).findLast(reached) ?? positions[0]
-          selectYear(previous.year)
-        } else {
-          const later = positions.slice(index + 1)
-          const next = later.find((position) =>
-            reached(position) && position.top >= header - 48,
-          ) ?? later.findLast(reached)
-          if (next) selectYear(next.year)
-        }
-      }
-
-      const scheduleUpdate = () => {
-        if (!frame) frame = requestAnimationFrame(updateYears)
-      }
-
-      const reset = () => {
-        releaseAnchor()
-        this.removeAttribute("data-ready")
-        visibleYears = years.filter(({ section }) => {
-          section.hidden = !section.querySelector("[data-archive-tags]:not([hidden])")
-          return !section.hidden
-        })
-        for (const year of years) {
-          year.button.setAttribute("aria-expanded", "false")
-          year.panel.inert = true
-        }
-        active = undefined
-        // Commit the closed layout before enabling transitions.
-        this.getBoundingClientRect()
-        this.setAttribute("data-ready", "")
-        pending = false
-      }
-
-      for (const year of years) {
-        year.button.disabled = false
-        year.button.addEventListener("click", () => selectYear(year === active ? undefined : year), { signal })
-        year.panel.addEventListener("transitionend", (event) => {
-          if (event.propertyName !== "grid-template-rows") return
-          if (!anchor && !hasPanelMotion()) releaseAnchor()
-          if (pending) scheduleUpdate()
-        }, { signal })
-      }
-      this.closest("filter-archive")?.addEventListener("archive-filter-change", reset, { signal })
-      window.addEventListener("scroll", scheduleUpdate, { passive: true, signal })
-      signal.addEventListener("abort", () => {
-        cancelAnimationFrame(frame)
-        releaseAnchor()
-      }, { once: true })
-      reset()
-    }
-
-    disconnectedCallback() {
-      this.controller?.abort()
-    }
-  }
-
-  customElements.define("year-archive", YearArchive)
-</script>

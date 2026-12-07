@@ -11,7 +11,7 @@ const dateLabel = data.date.toLocaleDateString("en-US", {
 ---
 
 <li data-archive-tags={data.topic ?? ""}>
-  <h2><a href={data.path}>{data.title}</a></h2>
+  <h3><a href={data.path}>{data.title}</a></h3>
   <p>{data.description}</p>
   <time datetime={data.date.toISOString()}>{dateLabel}</time>
 </li>
@@ -23,7 +23,7 @@ const dateLabel = data.date.toLocaleDateString("en-US", {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  h2 {
+  h3 {
     overflow-wrap: anywhere;
   }
 
@@ -41,7 +41,7 @@ const dateLabel = data.date.toLocaleDateString("en-US", {
       grid-template-columns: 4rem minmax(0, 1fr);
     }
 
-    :is(h2, p) {
+    :is(h3, p) {
       grid-column: 2;
     }
 
