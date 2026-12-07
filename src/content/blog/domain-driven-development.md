@@ -1,4 +1,5 @@
 ---
+topic: "engineering"
 title: "Ubiquitous language for domain-driven development"
 description: "Productionizing domain-specific and data-centric applications with efficiency"
 date: "2023-12-13T16:43:29Z"

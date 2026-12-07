@@ -1,4 +1,5 @@
 ---
+topic: "engineering"
 title: "Implant engineering mindset into data science"
 description: "The contemporary data science work requires rigorous engineering for delivering value with efficiency."
 date: "2022-07-07T23:14:29Z"

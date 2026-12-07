@@ -7,12 +7,13 @@ type Props = {
   link?: string
   image?: ImageMetadata
   imageAlt?: string
+  tags?: string[]
 }
 
-const { title, link, image, imageAlt } = Astro.props
+const { title, link, image, imageAlt, tags } = Astro.props
 ---
 
-<li>
+<li data-archive-tags={tags?.join(" ")}>
   <article>
     <header>
       <slot name="meta" />
@@ -32,7 +33,7 @@ const { title, link, image, imageAlt } = Astro.props
 </li>
 
 <style>
-  li + li {
+  li:not([hidden]) ~ li:not([hidden]) {
     border-block-start: 1px solid var(--border);
     padding-block-start: var(--space-m);
   }

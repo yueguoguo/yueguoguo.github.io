@@ -1,4 +1,5 @@
 ---
+topic: "engineering"
 title: "Single responsibility"
 description: "Single responsibility principle keeps codes regular and clean"
 date: "2023-03-01T23:14:29Z"

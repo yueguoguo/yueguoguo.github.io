@@ -1,4 +1,5 @@
 ---
+categories: ["open-source"]
 title: "Recommenders"
 period: "2018"
 link: "https://github.com/recommenders-team/recommenders"

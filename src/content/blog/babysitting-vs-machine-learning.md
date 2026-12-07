@@ -1,4 +1,5 @@
 ---
+topic: "notes"
 title: "Machine learning and babysitting"
 description: "Babysitting requires rigorous engineering similar to machine learning."
 date: "2022-12-28T21:46:00Z"

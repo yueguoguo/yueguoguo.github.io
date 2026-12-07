@@ -1,4 +1,5 @@
 ---
+topic: "ai"
 title: "Understand and use ChatGPT"
 description: "Technologies are useful only after it is well understood."
 date: "2023-01-26T21:46:00Z"

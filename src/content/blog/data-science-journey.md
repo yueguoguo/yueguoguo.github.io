@@ -1,4 +1,5 @@
 ---
+topic: "notes"
 title: "Exploration and exploitation"
 description: "A retrospect of the 5-year journey at Microsoft"
 date: "2021-11-12T22:30:00Z"

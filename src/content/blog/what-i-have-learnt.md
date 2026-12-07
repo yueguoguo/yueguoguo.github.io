@@ -1,4 +1,5 @@
 ---
+topic: "notes"
 title: "4 things learnt in the pandemic"
 description: "Psychologically and technologically we should be prepared to embrace changes."
 date: "2021-06-03T13:30:00Z"

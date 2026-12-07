@@ -1,4 +1,5 @@
 ---
+topic: "ai"
 title: "Where does the energy go?"
 description: "Understanding energy consumption of AI models"
 date: "2024-03-10T16:43:29Z"

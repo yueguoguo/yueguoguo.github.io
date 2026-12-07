@@ -1,6 +1,10 @@
+import { postCategories, workCategories } from "./lib/archive-categories"
 import { glob } from "astro/loaders"
 import { defineCollection, reference } from "astro:content"
 import { z } from "astro/zod"
+
+const postCategoriesKeys = Object.keys(postCategories) as (keyof typeof postCategories)[]
+const workCategoriesKeys = Object.keys(workCategories) as (keyof typeof workCategories)[]
 
 const authors = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/authors" }),
@@ -18,6 +22,7 @@ const blog = defineCollection({
       description: z.string(),
       date: z.coerce.date(),
       tags: z.array(z.string()).optional(),
+      topic: z.enum(postCategoriesKeys).optional(),
       authors: z.array(reference("authors")),
       image: image().optional(),
       draft: z.boolean().optional(),
@@ -48,6 +53,7 @@ const work = defineCollection({
     z.object({
       title: z.string(),
       period: z.string().optional(),
+      categories: z.array(z.enum(workCategoriesKeys)).optional(),
       summary: z.string().optional(),
       link: z.string().startsWith("/").or(z.url()).optional(),
       image: image().optional(),

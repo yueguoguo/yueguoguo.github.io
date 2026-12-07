@@ -1,24 +1,53 @@
 ---
-import { formatDate } from "@/lib/utils"
 import type { CollectionEntry } from "astro:content"
 
 type Props = { post: CollectionEntry<"blog"> }
 const { post: { data } } = Astro.props
+const dateLabel = data.date.toLocaleDateString("en-US", {
+  month: "short",
+  day: "numeric",
+  timeZone: "UTC",
+})
 ---
 
-<li>
+<li data-archive-tags={data.topic ?? ""}>
   <h2><a href={data.path}>{data.title}</a></h2>
-  <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
   <p>{data.description}</p>
+  <time datetime={data.date.toISOString()}>{dateLabel}</time>
 </li>
 
 <style>
+  li {
+    display: grid;
+    column-gap: var(--space-s);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  h2 {
+    overflow-wrap: anywhere;
+  }
 
   time {
     color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
   }
 
   p {
     color: var(--prose-foreground);
+  }
+
+  @media (width >= 40rem) {
+    li {
+      grid-template-columns: 4rem minmax(0, 1fr);
+    }
+
+    :is(h2, p) {
+      grid-column: 2;
+    }
+
+    time {
+      grid-column: 1;
+      grid-row: 1;
+    }
   }
 </style>

@@ -1,4 +1,5 @@
 ---
+categories: ["books"]
 title: "The Unknowns of AI: What we miss on history, context, system, and human judgment"
 period: "2026"
 link: "https://www.amazon.sg/Unknowns-AI-history-context-judgment/dp/B0HRFP2J9H"

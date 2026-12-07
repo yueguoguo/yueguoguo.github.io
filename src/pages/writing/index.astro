@@ -1,23 +1,147 @@
 ---
+import ArchiveFilter from "@/components/ArchiveFilter.astro"
 import BlogCard from "@/components/BlogCard.astro"
 import MetaPage from "@/components/MetaPage.astro"
 import Layout from "@/layouts/Layout.astro"
+import { postCategories } from "@/lib/archive-categories"
 import { getPosts } from "@/lib/content"
 
 const posts = await getPosts()
+const archive = new Map<number, typeof posts>()
+for (const post of posts) {
+  const year = post.data.date.getUTCFullYear()
+  const group = archive.get(year)
+  if (group) group.push(post)
+  else archive.set(year, [post])
+}
+const categories = Object.fromEntries(Object.entries(postCategories).filter(([topic]) =>
+  posts.some((post) => post.data.topic === topic),
+))
 ---
 
 <Layout>
   <MetaPage slot="head" title="Posts" />
-  <ul>
-    {posts.map((post) => <BlogCard post={post} />)}
-  </ul>
+  <ArchiveFilter label="Topics" {categories}>
+    <year-archive aria-label="Posts by year">
+      {[...archive].map(([year, entries]) => (
+        <details open>
+          <summary>{year}</summary>
+          <ul>
+            {entries.map((post) => <BlogCard {post} />)}
+          </ul>
+        </details>
+      ))}
+    </year-archive>
+  </ArchiveFilter>
 </Layout>
 
 <style>
+  year-archive {
+    display: block;
+  }
+
+  details + details {
+    margin-block-start: var(--space-2xs);
+  }
+
+  details[open] + details {
+    margin-block-start: var(--space-m);
+  }
+
+  summary {
+    display: block;
+    width: fit-content;
+    min-block-size: 44px;
+    align-content: center;
+    cursor: pointer;
+    color: var(--muted-foreground);
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:is(:hover, :focus-visible),
+  details[open] > summary {
+    color: var(--foreground);
+  }
+
   ul {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-m);
+    display: grid;
+    gap: var(--space-s);
+    padding-block: var(--space-3xs);
   }
 </style>
+
+<script>
+  class YearArchive extends HTMLElement {
+    private controller?: AbortController
+
+    connectedCallback() {
+      const years = [...this.querySelectorAll<HTMLDetailsElement>(":scope > details")]
+      if (!years.length) return
+
+      this.controller = new AbortController()
+      const { signal } = this.controller
+      let visibleYears: HTMLDetailsElement[] = []
+      let opened = new Set<HTMLDetailsElement>()
+      let frame = 0
+
+      const openYear = (year: HTMLDetailsElement) => {
+        year.open = true
+        opened.add(year)
+      }
+
+      const revealOnScroll = () => {
+        frame = 0
+        const headerOffset = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
+        const next = visibleYears.find((year) => {
+          if (opened.has(year) || year.open) return false
+          const top = year.getBoundingClientRect().top
+          return top >= headerOffset && top < window.innerHeight * 0.82
+        })
+        if (next) openYear(next)
+      }
+
+      // Short filtered archives can fit entirely on screen. In that case, keep
+      // opening years until scrolling is available or all results are visible.
+      const fillViewport = () => {
+        for (const year of visibleYears) {
+          if (document.documentElement.scrollHeight > window.innerHeight + 1) break
+          if (!opened.has(year) && !year.open) openYear(year)
+        }
+      }
+
+      const reset = () => {
+        visibleYears = years.filter((year) => {
+          year.hidden = !year.querySelector("[data-archive-tags]:not([hidden])")
+          return !year.hidden
+        })
+        opened = new Set()
+        for (const year of years) year.open = false
+        if (visibleYears[0]) openYear(visibleYears[0])
+        fillViewport()
+      }
+
+      for (const year of years) {
+        year.addEventListener("toggle", () => {
+          if (year.open) opened.add(year)
+        }, { signal })
+      }
+
+      this.closest("filter-archive")?.addEventListener("archive-filter-change", reset, { signal })
+      window.addEventListener("resize", fillViewport, { signal })
+      window.addEventListener("scroll", () => {
+        if (!frame) frame = requestAnimationFrame(revealOnScroll)
+      }, { passive: true, signal })
+      signal.addEventListener("abort", () => cancelAnimationFrame(frame), { once: true })
+      reset()
+    }
+
+    disconnectedCallback() {
+      this.controller?.abort()
+    }
+  }
+
+  customElements.define("year-archive", YearArchive)
+</script>

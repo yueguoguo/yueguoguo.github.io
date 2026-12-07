@@ -1,4 +1,5 @@
 ---
+topic: "ai"
 title: "Information Cocoon"
 description: "The generative AI information cocoon is silent, reasonable, and profound"
 date: "2026-02-14T00:00:00Z"

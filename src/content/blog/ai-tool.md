@@ -1,4 +1,5 @@
 ---
+topic: "ai"
 title: "From Finger Gymnastics To Chain-of-Thought"
 description: "Evolution of programmers' productivity tools"
 date: "2024-09-07T00:00:00Z"

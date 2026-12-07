@@ -1,4 +1,5 @@
 ---
+topic: "engineering"
 title: "Build a collaborative filtering recommender with ChatGPT"
 description: "ChatGPT enhances productivity of data scientists and machine learning engineers."
 date: "2023-03-24T23:14:29Z"

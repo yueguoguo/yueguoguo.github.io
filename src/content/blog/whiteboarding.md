@@ -1,4 +1,5 @@
 ---
+topic: "notes"
 title: "Why I Went Back to the Whiteboard in the Age of AI"
 description: "How whiteboarding and AI help teams think and work together"
 date: "2026-11-21T00:00:00Z"

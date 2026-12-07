@@ -1,4 +1,5 @@
 ---
+topic: "ai"
 title: "Outcome-driven AI"
 description: "Aligning intelligence with purpose through outcome-driven design"
 date: "2025-04-01T00:00:00Z"

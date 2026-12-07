@@ -1,4 +1,5 @@
 ---
+topic: "notes"
 title: "Value investing in technology"
 description: "How to apply value investing in technology domain"
 date: "2020-01-04T16:43:29Z"

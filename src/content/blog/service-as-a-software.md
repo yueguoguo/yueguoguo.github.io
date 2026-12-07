@@ -1,4 +1,5 @@
 ---
+topic: "ai"
 title: "Uncover the subtle intricacies of Service-as-a-Software"
 description: "How service is revolutionized by AI software"
 date: "2024-12-01T00:00:00Z"

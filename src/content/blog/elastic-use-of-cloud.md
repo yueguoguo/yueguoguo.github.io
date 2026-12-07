@@ -1,4 +1,5 @@
 ---
+topic: "engineering"
 title: "Cloud for elastic data science"
 description: "Brief intro of Azure Data Science Virtual Machine."
 date: "2017-05-23T16:43:29Z"

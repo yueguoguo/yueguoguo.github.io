@@ -1,7 +1,9 @@
 ---
+import ArchiveFilter from "@/components/ArchiveFilter.astro"
 import MetaPage from "@/components/MetaPage.astro"
 import SnapshotEntry from "@/components/SnapshotEntry.astro"
 import Layout from "@/layouts/Layout.astro"
+import { workCategories } from "@/lib/archive-categories"
 import { getCollection, render } from "astro:content"
 
 const work = (await getCollection("work")).sort((a, b) =>
@@ -11,27 +13,39 @@ const projects = await Promise.all(work.map(async (project) => ({
   ...project.data,
   ...(await render(project)),
 })))
+const categories = Object.fromEntries(Object.entries(workCategories).filter(([topic]) =>
+  projects.some((project) => project.categories?.some((category) => category === topic)),
+))
 ---
 
 <Layout>
   <MetaPage slot="head" title="Work" />
-  <ul>
-    {projects.length === 0 && (
-      <SnapshotEntry title="Project title">
-        <prose-content>
-          <p>Add a short overview of the project and your role.</p>
-          <p>Describe what you built, how you approached it, and what came out of the work.</p>
-        </prose-content>
-      </SnapshotEntry>
-    )}
-    {projects.map(({ title, link, image, imageAlt, period, summary, Content }) => (
-      <SnapshotEntry {title} {link} {image} {imageAlt}>
-        {period && <p slot="meta" class="period">{period}</p>}
-        {summary && <prose-content slot="intro"><p>{summary}</p></prose-content>}
-        <prose-content><Content /></prose-content>
-      </SnapshotEntry>
-    ))}
-  </ul>
+  <ArchiveFilter label="Categories" {categories}>
+    <ul>
+      {projects.length === 0 && (
+        <SnapshotEntry title="Project title">
+          <prose-content>
+            <p>Add a short overview of the project and your role.</p>
+            <p>Describe what you built, how you approached it, and what came out of the work.</p>
+          </prose-content>
+        </SnapshotEntry>
+      )}
+      {projects.map(({ title, link, image, imageAlt, period, summary, categories: tags, Content }) => (
+        <SnapshotEntry {title} {link} {image} {imageAlt} tags={tags ?? []}>
+          {(period || tags?.length) && (
+            <p slot="meta" class="project-meta">
+              {period && <span>{period}</span>}
+              {tags?.map((tag) => (
+                <a href={`?topic=${tag}`} data-filter-link={tag}>{workCategories[tag]}</a>
+              ))}
+            </p>
+          )}
+          {summary && <prose-content slot="intro"><p>{summary}</p></prose-content>}
+          <prose-content><Content /></prose-content>
+        </SnapshotEntry>
+      ))}
+    </ul>
+  </ArchiveFilter>
 </Layout>
 
 <style>
@@ -40,7 +54,28 @@ const projects = await Promise.all(work.map(async (project) => ({
     gap: var(--space-m);
   }
 
-  .period {
+  .project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-xs);
     color: var(--muted-foreground);
+  }
+
+  .project-meta a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .project-meta a:is(:hover, :focus-visible) {
+    color: var(--foreground);
+  }
+
+  @media (pointer: coarse) {
+    .project-meta a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 44px;
+    }
   }
 </style>

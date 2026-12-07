@@ -1,4 +1,5 @@
 ---
+categories: ["research", "books"]
 title: "Recommender Systems: Frontiers and Practices"
 period: "2024"
 link: "https://link.springer.com/book/10.1007/978-981-99-8964-5"

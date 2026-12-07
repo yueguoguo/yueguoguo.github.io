@@ -1,4 +1,5 @@
 ---
+topic: "engineering"
 title: "Ops is Still All You Need"
 description: "Why operational excellence is the hidden backbone of enterprise AI"
 date: "2025-10-05T00:00:00Z"

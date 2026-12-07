@@ -1,4 +1,5 @@
 ---
+topic: "ai"
 title: "Contextual Alignment"
 description: "Progress under shared constraints"
 date: "2025-11-22T00:00:00Z"

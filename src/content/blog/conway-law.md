@@ -1,4 +1,5 @@
 ---
+topic: "engineering"
 title: "Conway's Law in the Age of AI Agent Systems"
 description: "From organizational structure to communication structure"
 date: "2026-04-01T00:00:00Z"
