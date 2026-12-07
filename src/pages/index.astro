@@ -7,7 +7,7 @@ import { getEntry } from "astro:content"
 const author = await getEntry("authors", "le-zhang")
 if (!author) throw new Error("Missing Le Zhang author profile")
 
-const { github, linkedin, email, rss } = SOCIALS
+const { github, linkedin, scholar, email, rss } = SOCIALS
 ---
 
 <Layout>
@@ -16,7 +16,10 @@ const { github, linkedin, email, rss } = SOCIALS
     <p>I’m {author.data.name}. {author.data.bio}</p>
     <p>
       On thinkloud, I write about applied AI, system design, and how teams make
-      decisions. You can find my code on
+      decisions. My PhD research focused on memory design for hardware security,
+      and my publications are on
+      <a href={scholar.href}><scholar.icon aria-hidden="true" />Google Scholar</a>.
+      You can find my code on
       <a href={github.href}><github.icon aria-hidden="true" />GitHub</a>
       and connect with me on
       <a href={linkedin.href}><linkedin.icon aria-hidden="true" />LinkedIn</a>.
