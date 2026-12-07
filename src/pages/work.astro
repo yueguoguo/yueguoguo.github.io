@@ -1,5 +1,6 @@
 ---
 import ArchiveFilter from "@/components/ArchiveFilter.astro"
+import BookImages from "@/components/BookImages.astro"
 import MetaPage from "@/components/MetaPage.astro"
 import SnapshotEntry from "@/components/SnapshotEntry.astro"
 import Layout from "@/layouts/Layout.astro"
@@ -30,13 +31,14 @@ const categories = Object.fromEntries(Object.entries(workCategories).filter(([to
           </prose-content>
         </SnapshotEntry>
       )}
-      {projects.map(({ image, imageAlt, period, summary, categories: tags, Content }) => (
+      {projects.map(({ image, imageAlt, bookImages, period, summary, categories: tags, Content }) => (
         <SnapshotEntry {image} {imageAlt} tags={tags ?? []}>
           {period && <p slot="meta" class="period">{period}</p>}
           <prose-content>
             {summary && <p>{summary}</p>}
             <Content />
           </prose-content>
+          {bookImages && <BookImages slot="visuals" {...bookImages} />}
         </SnapshotEntry>
       ))}
     </ul>

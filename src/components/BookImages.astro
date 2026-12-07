@@ -1,0 +1,62 @@
+---
+import SnapshotImage from "@/components/SnapshotImage.astro"
+import type { CollectionEntry } from "astro:content"
+
+type Props = NonNullable<CollectionEntry<"work">["data"]["bookImages"]>
+const { covers, preface } = Astro.props
+---
+
+<figure
+  class:list={["book-images", { "with-preface": preface, "cover-pair": !preface }]}
+  aria-label={preface ? "Book cover and preface excerpt" : "English and Chinese book covers"}
+>
+  {covers.map(({ image, alt }) => (
+    <SnapshotImage
+      {image}
+      {alt}
+      widths={[240, 360, 640]}
+      sizes={preface ? "13rem" : "(min-width: 32rem) 14rem, 45vw"}
+    />
+  ))}
+  {preface && (
+    <SnapshotImage
+      image={preface.image}
+      alt={preface.alt}
+      widths={[360, 640]}
+      sizes="(min-width: 32rem) 26rem, calc(100vw - 2rem)"
+    />
+  )}
+</figure>
+
+<style>
+  .book-images {
+    display: grid;
+    align-items: start;
+    gap: var(--space-s-m);
+  }
+
+  .cover-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-inline-size: 29rem;
+  }
+
+  .cover-pair :global(img) {
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+    object-position: center top;
+  }
+
+  .with-preface {
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  }
+
+  @media (width < 32rem) {
+    .with-preface {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .with-preface > :global(:first-child) {
+      max-inline-size: 13rem;
+    }
+  }
+</style>

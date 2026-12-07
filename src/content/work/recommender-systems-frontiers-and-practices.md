@@ -1,6 +1,12 @@
 ---
 categories: ["research", "books"]
 period: "2024"
+bookImages:
+  covers:
+    - image: "../../assets/work/recommender-systems-en.jpg"
+      alt: "Springer cover of the English edition of Recommender Systems: Frontiers and Practices."
+    - image: "../../assets/work/recommender-systems-zh.jpg"
+      alt: "Cover of the Chinese edition, 推荐系统：前沿与实践, published by Electronic Industry Press."
 ---
 
 I co-authored [*Recommender Systems: Frontiers and Practices*](https://link.springer.com/book/10.1007/978-981-99-8964-5), published by Springer Singapore in 2024. It is

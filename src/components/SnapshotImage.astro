@@ -1,0 +1,38 @@
+---
+import type { ImageMetadata } from "astro"
+import { getImage, Image } from "astro:assets"
+
+type Props = {
+  image: ImageMetadata
+  alt: string
+  widths?: number[]
+  sizes?: string
+}
+
+const {
+  image,
+  alt,
+  widths = [360, 640, 960, 1200],
+  sizes = "(min-width: 42rem) 40rem, calc(100vw - 2rem)",
+} = Astro.props
+const fullSize = await getImage({ src: image, format: image.format })
+---
+
+<a class="snapshot" href={fullSize.src} aria-label={`View full-size image. ${alt}`}>
+  <Image src={image} {alt} {widths} {sizes} />
+</a>
+
+<style>
+  .snapshot {
+    display: block;
+    cursor: zoom-in;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+</style>
