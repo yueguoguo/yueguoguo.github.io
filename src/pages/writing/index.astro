@@ -138,24 +138,29 @@ const categories = Object.fromEntries(Object.entries(postCategories).filter(([to
 
       const anchorObserver = new ResizeObserver(() => {
         if (!anchor) return
-        const height = anchor.panel.getBoundingClientRect().height
+        const height = Math.round(anchor.panel.getBoundingClientRect().height)
         const shift = height - anchor.height
         anchor.height = height
         if (shift) window.scrollBy({top: shift, behavior: "instant"})
         if (height === 0) releaseAnchor()
       })
 
+      const hasPanelMotion = () => years.some(({ panel }) =>
+        panel.getAnimations().some(({ playState }) => playState === "running"),
+      )
+
       const selectYear = (next?: Year) => {
         if (next === active) return
 
         releaseAnchor()
+        if (next) this.setAttribute("data-anchor-adjusting", "")
+
         // Preserve the incoming heading's position while the preceding year
         // shrinks. Opening a year below it can otherwise move the scroll anchor.
         if (active && next && visibleYears.indexOf(next) > visibleYears.indexOf(active)) {
-          const height = active.panel.getBoundingClientRect().height
+          const height = Math.round(active.panel.getBoundingClientRect().height)
           if (height > 0) {
             anchor = { panel: active.panel, height }
-            this.setAttribute("data-anchor-adjusting", "")
             anchorObserver.observe(active.panel)
           }
         }
@@ -169,6 +174,7 @@ const categories = Object.fromEntries(Object.entries(postCategories).filter(([to
           year.panel.inert = !expanded
         }
         active = next
+        if (!anchor && !hasPanelMotion()) releaseAnchor()
       }
 
       const updateYears = () => {
@@ -179,35 +185,48 @@ const categories = Object.fromEntries(Object.entries(postCategories).filter(([to
           return
         }
         if (!visibleYears.length) return
+
+        const header = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
         if (!active) {
-          selectYear(visibleYears[0])
+          const firstNearViewport = visibleYears.find((year) =>
+            year.button.getBoundingClientRect().bottom > header,
+          )
+          selectYear(firstNearViewport ?? visibleYears.at(-1))
           return
         }
 
         // Recheck after the heights settle, including if the scroll reached
         // the bottom during the transition and no further scroll event fires.
-        if (years.some(({ panel }) => panel.getAnimations().some(({ playState }) => playState === "running"))) {
+        if (hasPanelMotion()) {
           pending = true
           return
         }
 
-        const header = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
-        const readingLine = Math.max(header + 32, 64)
-        const currentTop = active.button.getBoundingClientRect().top
+        const readingLine = header + (window.innerHeight - header) * 0.42
         const index = visibleYears.indexOf(active)
-        const atReadingLine = (year: Year) => year.button.getBoundingClientRect().top <= readingLine
+        const activeHeight = active.panel.getBoundingClientRect().height
+        const positions = visibleYears.map((year, yearIndex) => {
+          const top = year.button.getBoundingClientRect().top
+          const closedTop = top + window.scrollY - (yearIndex > index ? activeHeight : 0)
+          // Near the start of the archive, keep enough scroll offset to
+          // preserve this heading's position after an earlier panel closes.
+          const scrollOffset = 24 + yearIndex * 16
+          return { year, top, trigger: Math.min(readingLine, closedTop - scrollOffset) }
+        })
+        const current = positions[index]
+        const reached = ({ top, trigger }: (typeof positions)[number]) => top <= trigger
 
-        if (index > 0 && currentTop > readingLine + 12) {
-          const previous = currentTop <= readingLine + 72
-            ? visibleYears[index - 1]
-            : visibleYears.slice(0, index).findLast(atReadingLine) ?? visibleYears[0]
-          selectYear(previous)
+        if (index > 0 && current.top > current.trigger + 14) {
+          const previous = current.top <= current.trigger + 72
+            ? positions[index - 1]
+            : positions.slice(0, index).findLast(reached) ?? positions[0]
+          selectYear(previous.year)
         } else {
-          const later = visibleYears.slice(index + 1)
-          const next = later.find((year) =>
-            atReadingLine(year) && year.button.getBoundingClientRect().top >= header - 48,
-          ) ?? later.findLast(atReadingLine)
-          if (next) selectYear(next)
+          const later = positions.slice(index + 1)
+          const next = later.find((position) =>
+            reached(position) && position.top >= header - 48,
+          ) ?? later.findLast(reached)
+          if (next) selectYear(next.year)
         }
       }
 
@@ -237,7 +256,9 @@ const categories = Object.fromEntries(Object.entries(postCategories).filter(([to
         year.button.disabled = false
         year.button.addEventListener("click", () => selectYear(year === active ? undefined : year), { signal })
         year.panel.addEventListener("transitionend", (event) => {
-          if (event.propertyName === "grid-template-rows" && pending) scheduleUpdate()
+          if (event.propertyName !== "grid-template-rows") return
+          if (!anchor && !hasPanelMotion()) releaseAnchor()
+          if (pending) scheduleUpdate()
         }, { signal })
       }
       this.closest("filter-archive")?.addEventListener("archive-filter-change", reset, { signal })
