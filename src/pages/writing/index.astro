@@ -46,6 +46,15 @@ const categories = Object.fromEntries(Object.entries(postCategories).filter(([to
     display: block;
   }
 
+  year-archive[data-ready] {
+    /* Leave room to scroll the last year into the reading area. */
+    padding-block-end: max(0px, calc(100svh - var(--bar-nav-height, 0px) - 7rem));
+  }
+
+  :global(html):has(year-archive[data-anchor-adjusting]) {
+    overflow-anchor: none;
+  }
+
   section + section {
     margin-block-start: var(--space-2xs);
   }
@@ -114,75 +123,129 @@ const categories = Object.fromEntries(Object.entries(postCategories).filter(([to
 
       this.controller = new AbortController()
       const { signal } = this.controller
+      type Year = (typeof years)[number]
       let visibleYears = years
+      let active: Year | undefined
       let frame = 0
-      let lastScroll = window.scrollY
+      let pending = false
+      let anchor: { panel: HTMLElement; height: number } | undefined
 
-      const setExpanded = (year: (typeof years)[number], expanded: boolean) => {
-        year.button.setAttribute("aria-expanded", String(expanded))
-        year.panel.inert = !expanded
+      const releaseAnchor = () => {
+        anchorObserver.disconnect()
+        this.removeAttribute("data-anchor-adjusting")
+        anchor = undefined
       }
 
-      const isExpanded = (year: (typeof years)[number]) => !year.panel.inert
+      const anchorObserver = new ResizeObserver(() => {
+        if (!anchor) return
+        const height = anchor.panel.getBoundingClientRect().height
+        const shift = height - anchor.height
+        anchor.height = height
+        if (shift) window.scrollBy({top: shift, behavior: "instant"})
+        if (height === 0) releaseAnchor()
+      })
+
+      const selectYear = (next?: Year) => {
+        if (next === active) return
+
+        releaseAnchor()
+        // Preserve the incoming heading's position while the preceding year
+        // shrinks. Opening a year below it can otherwise move the scroll anchor.
+        if (active && next && visibleYears.indexOf(next) > visibleYears.indexOf(active)) {
+          const height = active.panel.getBoundingClientRect().height
+          if (height > 0) {
+            anchor = { panel: active.panel, height }
+            this.setAttribute("data-anchor-adjusting", "")
+            anchorObserver.observe(active.panel)
+          }
+        }
+
+        if (active?.panel.contains(document.activeElement)) {
+          active.button.focus({ preventScroll: true })
+        }
+        for (const year of years) {
+          const expanded = year === next
+          year.button.setAttribute("aria-expanded", String(expanded))
+          year.panel.inert = !expanded
+        }
+        active = next
+      }
 
       const updateYears = () => {
         frame = 0
-        const scroll = window.scrollY
-        const towardOlder = scroll >= lastScroll
-        lastScroll = scroll
-
-        const viewport = window.innerHeight
-        const header = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
-        const yearsInView = visibleYears.map((year) => ({
-          year,
-          bounds: year.section.getBoundingClientRect(),
-        }))
-
-        // Wait until a year is out of view before shrinking it. Scroll anchoring
-        // keeps the visible article in place when a section above gets shorter.
-        for (const { year, bounds } of yearsInView) {
-          if (!isExpanded(year) || year.section.contains(document.activeElement)) continue
-          if (bounds.bottom < header - 24 || bounds.top > viewport + 48) setExpanded(year, false)
+        pending = false
+        if (window.scrollY <= 1) {
+          selectYear()
+          return
+        }
+        if (!visibleYears.length) return
+        if (!active) {
+          selectYear(visibleYears[0])
+          return
         }
 
-        const candidates = yearsInView.filter(({ year, bounds }) =>
-          !isExpanded(year) && bounds.bottom > header + 12 && bounds.top < viewport * 0.8,
-        )
-        const next = towardOlder ? candidates[0] : candidates.at(-1)
-        if (next) setExpanded(next.year, true)
+        // Recheck after the heights settle, including if the scroll reached
+        // the bottom during the transition and no further scroll event fires.
+        if (years.some(({ panel }) => panel.getAnimations().some(({ playState }) => playState === "running"))) {
+          pending = true
+          return
+        }
+
+        const header = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
+        const readingLine = Math.max(header + 32, 64)
+        const currentTop = active.button.getBoundingClientRect().top
+        const index = visibleYears.indexOf(active)
+        const atReadingLine = (year: Year) => year.button.getBoundingClientRect().top <= readingLine
+
+        if (index > 0 && currentTop > readingLine + 12) {
+          const previous = currentTop <= readingLine + 72
+            ? visibleYears[index - 1]
+            : visibleYears.slice(0, index).findLast(atReadingLine) ?? visibleYears[0]
+          selectYear(previous)
+        } else {
+          const later = visibleYears.slice(index + 1)
+          const next = later.find((year) =>
+            atReadingLine(year) && year.button.getBoundingClientRect().top >= header - 48,
+          ) ?? later.findLast(atReadingLine)
+          if (next) selectYear(next)
+        }
       }
 
-      const fillViewport = () => {
-        for (const year of visibleYears) {
-          if (document.documentElement.scrollHeight > window.innerHeight + 1) break
-          setExpanded(year, true)
-        }
+      const scheduleUpdate = () => {
+        if (!frame) frame = requestAnimationFrame(updateYears)
       }
 
       const reset = () => {
+        releaseAnchor()
         this.removeAttribute("data-ready")
         visibleYears = years.filter(({ section }) => {
           section.hidden = !section.querySelector("[data-archive-tags]:not([hidden])")
           return !section.hidden
         })
-        for (const year of years) setExpanded(year, year === visibleYears[0])
-        fillViewport()
-        // Commit the initial layout before enabling transitions.
+        for (const year of years) {
+          year.button.setAttribute("aria-expanded", "false")
+          year.panel.inert = true
+        }
+        active = undefined
+        // Commit the closed layout before enabling transitions.
         this.getBoundingClientRect()
         this.setAttribute("data-ready", "")
-        lastScroll = window.scrollY
+        pending = false
       }
 
       for (const year of years) {
         year.button.disabled = false
-        year.button.addEventListener("click", () => setExpanded(year, !isExpanded(year)), { signal })
+        year.button.addEventListener("click", () => selectYear(year === active ? undefined : year), { signal })
+        year.panel.addEventListener("transitionend", (event) => {
+          if (event.propertyName === "grid-template-rows" && pending) scheduleUpdate()
+        }, { signal })
       }
       this.closest("filter-archive")?.addEventListener("archive-filter-change", reset, { signal })
-      window.addEventListener("resize", fillViewport, { signal })
-      window.addEventListener("scroll", () => {
-        if (!frame) frame = requestAnimationFrame(updateYears)
-      }, { passive: true, signal })
-      signal.addEventListener("abort", () => cancelAnimationFrame(frame), { once: true })
+      window.addEventListener("scroll", scheduleUpdate, { passive: true, signal })
+      signal.addEventListener("abort", () => {
+        cancelAnimationFrame(frame)
+        releaseAnchor()
+      }, { once: true })
       reset()
     }
 
