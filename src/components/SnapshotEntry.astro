@@ -8,16 +8,17 @@ type Props = {
   image?: ImageMetadata
   imageAlt?: string
   tags?: string[]
+  heading?: "h2" | "h3"
 }
 
-const { title, link, image, imageAlt, tags } = Astro.props
+const { title, link, image, imageAlt, tags, heading: Heading = "h2" } = Astro.props
 ---
 
 <li data-archive-tags={tags?.join(" ")}>
   <article>
     <header>
       <slot name="meta" />
-      <h2>{link ? <a href={link}>{title}</a> : title}</h2>
+      <Heading>{link ? <a href={link}>{title}</a> : title}</Heading>
     </header>
     <slot name="intro" />
     {image && (

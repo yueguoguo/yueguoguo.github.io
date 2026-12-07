@@ -1,19 +1,15 @@
 ---
+import { formatMonthDay } from "@/lib/utils"
 import type { CollectionEntry } from "astro:content"
 
 type Props = { post: CollectionEntry<"blog"> }
 const { post: { data } } = Astro.props
-const dateLabel = data.date.toLocaleDateString("en-US", {
-  month: "short",
-  day: "numeric",
-  timeZone: "UTC",
-})
 ---
 
 <li data-archive-tags={data.topic ?? ""}>
   <h3><a href={data.path}>{data.title}</a></h3>
   <p>{data.description}</p>
-  <time datetime={data.date.toISOString()}>{dateLabel}</time>
+  <time datetime={data.date.toISOString()}>{formatMonthDay(data.date)}</time>
 </li>
 
 <style>

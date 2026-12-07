@@ -1,25 +1,33 @@
 ---
 import SnapshotEntry from "@/components/SnapshotEntry.astro"
-import { formatDate } from "@/lib/utils"
+import { formatMonthDay } from "@/lib/utils"
 import type { CollectionEntry } from "astro:content"
 
 type Props = { items: CollectionEntry<"news">["data"][] }
 const { items } = Astro.props
+const archive = Map.groupBy(items, ({ date }) => date.getUTCFullYear())
 ---
 
-<ul>
-  {items.map(({ date, title, link, linkLabel, description, image, imageAlt }) => (
-    <SnapshotEntry {title} {link} {image} {imageAlt}>
-      <time slot="meta" datetime={date.toISOString()}>{formatDate(date)}</time>
-      <prose-content slot="intro">
-        <p>
-          {description}
-          {link && <> <a href={link}>{linkLabel ?? "Read more"}</a>.</>}
-        </p>
-      </prose-content>
-    </SnapshotEntry>
+<div class="year-archive">
+  {[...archive].map(([year, entries]) => (
+    <section aria-labelledby={`news-${year}`}>
+      <h2 id={`news-${year}`}>{year}</h2>
+      <ul>
+        {entries.map(({ date, title, link, linkLabel, description, image, imageAlt }) => (
+          <SnapshotEntry {title} {link} {image} {imageAlt} heading="h3">
+            <time slot="meta" datetime={date.toISOString()}>{formatMonthDay(date)}</time>
+            <prose-content slot="intro">
+              <p>
+                {description}
+                {link && <> <a href={link}>{linkLabel ?? "Read more"}</a>.</>}
+              </p>
+            </prose-content>
+          </SnapshotEntry>
+        ))}
+      </ul>
+    </section>
   ))}
-</ul>
+</div>
 
 <style>
   ul {

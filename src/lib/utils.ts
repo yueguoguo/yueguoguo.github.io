@@ -7,4 +7,12 @@ export function formatDate(date: Date): string {
   }).format(date)
 }
 
+export function formatMonthDay(date: Date): string {
+  return date.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  })
+}
+
 export const normalizePath = (pathname: string) => pathname.replace(/\/+$/, "")

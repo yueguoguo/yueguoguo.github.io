@@ -7,13 +7,7 @@ import { postCategories } from "@/lib/archive-categories"
 import { getPosts } from "@/lib/content"
 
 const posts = await getPosts()
-const archive = new Map<number, typeof posts>()
-for (const post of posts) {
-  const year = post.data.date.getUTCFullYear()
-  const group = archive.get(year)
-  if (group) group.push(post)
-  else archive.set(year, [post])
-}
+const archive = Map.groupBy(posts, (post) => post.data.date.getUTCFullYear())
 const categories = Object.fromEntries(Object.entries(postCategories).filter(([topic]) =>
   posts.some((post) => post.data.topic === topic),
 ))
@@ -22,7 +16,7 @@ const categories = Object.fromEntries(Object.entries(postCategories).filter(([to
 <Layout>
   <MetaPage slot="head" title="Posts" />
   <ArchiveFilter label="Topics" {categories}>
-    <div class="archive">
+    <div class="year-archive">
       {[...archive].map(([year, entries]) => (
         <section aria-labelledby={`posts-${year}`}>
           <h2 id={`posts-${year}`}>{year}</h2>
@@ -36,25 +30,6 @@ const categories = Object.fromEntries(Object.entries(postCategories).filter(([to
 </Layout>
 
 <style>
-  .archive {
-    display: grid;
-    gap: var(--space-m);
-  }
-
-  section:not(:has(li:not([hidden]))) {
-    display: none;
-  }
-
-  section:has(li:not([hidden])) ~ section:has(li:not([hidden])) {
-    border-block-start: 1px solid var(--border);
-    padding-block-start: var(--space-m);
-  }
-
-  h2 {
-    margin-block-end: var(--space-xs);
-    color: var(--muted-foreground);
-  }
-
   ul {
     display: grid;
     gap: var(--space-s);

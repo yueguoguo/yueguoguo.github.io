@@ -52,3 +52,22 @@ html {
 
   }
 }
+
+.year-archive {
+  display: grid;
+  gap: var(--space-m);
+}
+
+.year-archive > section:not(:has(li:not([hidden]))) {
+  display: none;
+}
+
+.year-archive > section:has(li:not([hidden])) ~ section:has(li:not([hidden])) {
+  border-block-start: 1px solid var(--border);
+  padding-block-start: var(--space-m);
+}
+
+.year-archive > section > h2 {
+  margin-block-end: var(--space-xs);
+  color: var(--muted-foreground);
+}
