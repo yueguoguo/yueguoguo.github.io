@@ -4,7 +4,9 @@ import SnapshotEntry from "@/components/SnapshotEntry.astro"
 import Layout from "@/layouts/Layout.astro"
 import { getCollection, render } from "astro:content"
 
-const work = await getCollection("work")
+const work = (await getCollection("work")).sort((a, b) =>
+  (b.data.period ?? "").localeCompare(a.data.period ?? ""),
+)
 const projects = await Promise.all(work.map(async (project) => ({
   ...project.data,
   ...(await render(project)),
