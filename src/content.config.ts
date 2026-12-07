@@ -35,6 +35,7 @@ const news = defineCollection({
   schema: ({ image }) =>
     z.object({
       date: z.coerce.date(),
+      datePrecision: z.literal("month").optional(),
       title: z.string(),
       link: z.string().startsWith("/").or(z.url()).optional(),
       description: z.string(),

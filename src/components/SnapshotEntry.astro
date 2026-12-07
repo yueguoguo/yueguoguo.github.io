@@ -1,6 +1,6 @@
 ---
 import type { ImageMetadata } from "astro"
-import { Image } from "astro:assets"
+import { getImage, Image } from "astro:assets"
 
 type Props = {
   title: string
@@ -12,6 +12,7 @@ type Props = {
 }
 
 const { title, link, image, imageAlt, tags, heading: Heading = "h2" } = Astro.props
+const fullSize = image && await getImage({ src: image, format: image.format })
 ---
 
 <li data-archive-tags={tags?.join(" ")}>
@@ -21,13 +22,15 @@ const { title, link, image, imageAlt, tags, heading: Heading = "h2" } = Astro.pr
       <Heading>{link ? <a href={link}>{title}</a> : title}</Heading>
     </header>
     <slot name="intro" />
-    {image && (
-      <Image
-        src={image}
-        alt={imageAlt ?? ""}
-        widths={[360, 640, 960, 1200]}
-        sizes="(min-width: 42rem) 40rem, calc(100vw - 2rem)"
-      />
+    {image && fullSize && (
+      <a class="snapshot" href={fullSize.src} aria-label={`View full-size image. ${imageAlt ?? ""}`}>
+        <Image
+          src={image}
+          alt={imageAlt ?? ""}
+          widths={[360, 640, 960, 1200]}
+          sizes="(min-width: 42rem) 40rem, calc(100vw - 2rem)"
+        />
+      </a>
     )}
     <slot />
   </article>
@@ -42,6 +45,7 @@ const { title, link, image, imageAlt, tags, heading: Heading = "h2" } = Astro.pr
   article {
     display: grid;
     gap: var(--space-s);
+    grid-template-columns: minmax(0, 1fr);
     max-inline-size: var(--measure);
     overflow-wrap: anywhere;
   }
@@ -51,6 +55,9 @@ const { title, link, image, imageAlt, tags, heading: Heading = "h2" } = Astro.pr
     gap: var(--space-3xs);
   }
 
+  .snapshot {
+    cursor: zoom-in;
+  }
 
   img {
     display: block;

@@ -13,9 +13,13 @@ const archive = Map.groupBy(items, ({ date }) => date.getUTCFullYear())
     <section aria-labelledby={`news-${year}`}>
       <h2 id={`news-${year}`}>{year}</h2>
       <ul>
-        {entries.map(({ date, title, link, linkLabel, description, image, imageAlt }) => (
+        {entries.map(({ date, datePrecision, title, link, linkLabel, description, image, imageAlt }) => (
           <SnapshotEntry {title} {link} {image} {imageAlt} heading="h3">
-            <time slot="meta" datetime={date.toISOString()}>{formatMonthDay(date)}</time>
+            <time slot="meta" datetime={datePrecision === "month" ? date.toISOString().slice(0, 7) : date.toISOString().slice(0, 10)}>
+              {datePrecision === "month"
+                ? date.toLocaleDateString("en-US", { month: "long", timeZone: "UTC" })
+                : formatMonthDay(date)}
+            </time>
             <prose-content slot="intro">
               <p>
                 {description}
