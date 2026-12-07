@@ -343,7 +343,7 @@ system.
 
 Plain citation as
 
-Zhang, Le. Outcome-driven AI. Thinkloud. https://yueguoguo.github.io/2025/04/01/outcome-driven-ai/, 2025.
+Zhang, Le. Outcome-driven AI. thinkloud. https://yueguoguo.github.io/2025/04/01/outcome-driven-ai/, 2025.
 
 or Bibliography-like citation
 ```

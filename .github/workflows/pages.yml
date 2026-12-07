@@ -1,4 +1,4 @@
-name: Build and deploy Thinkloud
+name: Build and deploy thinkloud
 
 on:
   push:

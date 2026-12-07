@@ -1,4 +1,4 @@
-# Thinkloud
+# thinkloud
 
 Le Zhang’s personal site, built with [Astro Erudite](https://github.com/jktrn/astro-erudite) v2.0.1 at upstream commit `1926b88c`.
 

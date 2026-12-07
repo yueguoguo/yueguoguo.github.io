@@ -129,7 +129,7 @@ Zhonghai Wu, Xuming Hu, Philip S. Yu, Ying Li.
 
 Plain citation as
 
-Zhang, Le. Ops is Still All You Need. Thinkloud.
+Zhang, Le. Ops is Still All You Need. thinkloud.
 https://yueguoguo.github.io/2025/10/05/aiops/, 2025.
 
 or Bibliography-like citation

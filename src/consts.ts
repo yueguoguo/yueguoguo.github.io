@@ -4,7 +4,7 @@ import RSS from "@/assets/icons/rss.svg"
 import Link from "@/assets/icons/link.svg"
 
 export const SITE = {
-  title: "Thinkloud",
+  title: "thinkloud",
   description: "Le Zhang writes about applied AI, system design, and how teams make decisions.",
   locale: "en-US",
   dir: "ltr",

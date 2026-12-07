@@ -194,7 +194,7 @@ single one of those problems could be easily solved by vibe coding.**
 
 Plain citation as
 
-Zhang, Le. Information Cocoon in the Era of Generative AI. Thinkloud.
+Zhang, Le. Information Cocoon in the Era of Generative AI. thinkloud.
 https://yueguoguo.github.io/2026/02/14/keep-intelligence/, 2026
 
 or Bibliography-like citation

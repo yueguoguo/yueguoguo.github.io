@@ -202,7 +202,7 @@ deciding together what to do next.
 
 Plain citation
 
-Zhang, Le. “Why I Went Back to the Whiteboard in the Age of AI.” Thinkloud, November 21, 2026. [Post URL](https://yueguoguo.github.io/2026/11/21/whiteboarding/).
+Zhang, Le. “Why I Went Back to the Whiteboard in the Age of AI.” thinkloud, November 21, 2026. [Post URL](https://yueguoguo.github.io/2026/11/21/whiteboarding/).
 
 BibTeX
 

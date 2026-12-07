@@ -248,7 +248,7 @@ beginning*.
 
 Plain citation as
 
-Zhang, Le. Conway's Law in the Age of AI Agent Systems. Thinkloud.
+Zhang, Le. Conway's Law in the Age of AI Agent Systems. thinkloud.
 https://yueguoguo.github.io/2026/04/01/conway-law/, 2026
 
 or Bibliography-like citation

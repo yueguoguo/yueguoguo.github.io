@@ -433,7 +433,7 @@ exacerbate the consequences of these problems.
 
 Plain citation as
 
-Zhang, Le. Where does the energy go - Understanding energy consumption of AI models. Thinkloud. https://yueguoguo.github.io/2024/03/10/where-does-energy-go/, 2024.
+Zhang, Le. Where does the energy go - Understanding energy consumption of AI models. thinkloud. https://yueguoguo.github.io/2024/03/10/where-does-energy-go/, 2024.
 
 or Bibliography-like citation
 ```

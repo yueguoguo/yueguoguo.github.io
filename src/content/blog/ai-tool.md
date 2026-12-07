@@ -222,7 +222,7 @@ code](https://www.microsoft.com/en-us/research/blog/trust-and-accountability-in-
 
 Plain citation as
 
-Zhang, Le. From Finger Gymnastics To Chain-of-Thoughts. Thinkloud. https://yueguoguo.github.io/2024/09/07/ai-tool/
+Zhang, Le. From Finger Gymnastics To Chain-of-Thoughts. thinkloud. https://yueguoguo.github.io/2024/09/07/ai-tool/
 
 or Bibliography-like citation
 ```

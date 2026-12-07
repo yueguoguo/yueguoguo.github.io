@@ -374,7 +374,7 @@ whole process can be made much simpler than before.
 
 Plain citation as
 
-Zhang, Le. Ubiquitous language for domain-driven development. Thinkloud. https://yueguoguo.github.io/2023/12/13/domain-driven-development/, 2024.
+Zhang, Le. Ubiquitous language for domain-driven development. thinkloud. https://yueguoguo.github.io/2023/12/13/domain-driven-development/, 2024.
 
 or Bibliography-like citation
 ```
