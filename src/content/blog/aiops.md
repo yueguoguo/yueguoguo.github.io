@@ -127,20 +127,20 @@ Zhonghai Wu, Xuming Hu, Philip S. Yu, Ying Li.
 
 ## Citation
 
-Plain citation as
+Zhang, Le. [“Ops is Still All You Need”](https://yueguoguo.github.io/2025/10/05/aiops/). *thinkloud*, October 5, 2025.
 
-Zhang, Le. Ops is Still All You Need. thinkloud.
-https://yueguoguo.github.io/2025/10/05/aiops/, 2025.
+<details>
+<summary>BibTeX</summary>
 
-or Bibliography-like citation
-
-```
+```text
 @article{yueguoguo2025opsisallyouneed,
-   title   = “Ops is Still All You Need”,
-   author  = “Zhang, Le”,
-   journal = “yueguoguo.github.io”,
-   year    = “2025”,
-   month   = “Oct”,
-   url     = “https://yueguoguo.github.io/2025/10/05/aiops/”
+   title   = "Ops is Still All You Need",
+   author  = "Zhang, Le",
+   journal = "yueguoguo.github.io",
+   year    = "2025",
+   month   = "Oct",
+   url     = "https://yueguoguo.github.io/2025/10/05/aiops/"
 }
 ```
+
+</details>

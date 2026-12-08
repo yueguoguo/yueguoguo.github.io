@@ -156,50 +156,47 @@ functions through standardized interfaces, and during this process, shared
 context provides both the communication pathways and the boundary conditions
 that enable efficient collaboration.
 
-<html lang="en">
-   <head>
-	 <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.0.0/mermaid.min.js"></script>
-    </head>
-	 
-<div class="mermaid">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.0.0/mermaid.min.js" defer></script>
+
+<pre class="mermaid">
 flowchart TD
 
     %% ===== Nodes =====
     subgraph P["Procurement"]
-        PH[Humans] <--> PA[Agents]
-        PA <--> PI[Interface]
-        PA <--> PM[(Local Memory)]
+        PH[Humans] &lt;--&gt; PA[Agents]
+        PA &lt;--&gt; PI[Interface]
+        PA &lt;--&gt; PM[(Local Memory)]
     end
 
     subgraph S["Supply Chain"]
-        SH[Humans] <--> SA[Agents]
-        SA <--> SI[Interface]
-        SA <--> SM[(Local Memory)]
+        SH[Humans] &lt;--&gt; SA[Agents]
+        SA &lt;--&gt; SI[Interface]
+        SA &lt;--&gt; SM[(Local Memory)]
     end
 
     SC1[(Shared Context)]
 
     subgraph O["Operations"]
-        OH[Humans] <--> OA[Agents]
-        OA <--> OI[Interface]
-        OA <--> OM[(Local Memory)]
+        OH[Humans] &lt;--&gt; OA[Agents]
+        OA &lt;--&gt; OI[Interface]
+        OA &lt;--&gt; OM[(Local Memory)]
     end
 
     SC2[(Shared Context)]
 
-    subgraph R["R&D"]
-        RH[Humans] <--> RA[Agents]
-        RA <--> RI[Interface]
-        RA <--> RM[(Local Memory)]
+    subgraph R["R&amp;D"]
+        RH[Humans] &lt;--&gt; RA[Agents]
+        RA &lt;--&gt; RI[Interface]
+        RA &lt;--&gt; RM[(Local Memory)]
     end
 
     %% ===== Links =====
-    PI <--> SC1
-    SI <--> SC1
-    OI <--> SC1
+    PI &lt;--&gt; SC1
+    SI &lt;--&gt; SC1
+    OI &lt;--&gt; SC1
 
-    OI <--> SC2
-    RI <--> SC2
+    OI &lt;--&gt; SC2
+    RI &lt;--&gt; SC2
 
     %% ===== Styles =====
     classDef org fill:#ffffff,stroke:#999,stroke-width:1px;
@@ -214,8 +211,7 @@ flowchart TD
     class PM,SM,OM,RM memory;
     class PI,SI,OI,RI interface;
     class SC1,SC2 context;
-</div>
-</html>
+</pre>
 
 As discussed earlier, shared context is the key enabler of smooth communication.
 However, in designing such systems, this shared context should not be expanded
@@ -246,14 +242,12 @@ beginning*.
 
 ## Citation
 
-Plain citation as
+Zhang, Le. [“Conway's Law in the Age of AI Agent Systems”](https://yueguoguo.github.io/2026/04/01/conway-law/). *thinkloud*, April 1, 2026.
 
-Zhang, Le. Conway's Law in the Age of AI Agent Systems. thinkloud.
-https://yueguoguo.github.io/2026/04/01/conway-law/, 2026
+<details>
+<summary>BibTeX</summary>
 
-or Bibliography-like citation
-
-```
+```text
 @article{yueguoguo2026conwaylaw,
    title   = "Conway's Law in the Age of AI Agent Systems",
    author  = "Zhang, Le",
@@ -263,3 +257,5 @@ or Bibliography-like citation
    url     = "https://yueguoguo.github.io/2026/04/01/conway-law/"
 }
 ```
+
+</details>

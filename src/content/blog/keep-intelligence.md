@@ -192,14 +192,12 @@ single one of those problems could be easily solved by vibe coding.**
 
 ## Citation
 
-Plain citation as
+Zhang, Le. [“Information Cocoon in the Era of Generative AI”](https://yueguoguo.github.io/2026/02/14/keep-intelligence/). *thinkloud*, February 14, 2026.
 
-Zhang, Le. Information Cocoon in the Era of Generative AI. thinkloud.
-https://yueguoguo.github.io/2026/02/14/keep-intelligence/, 2026
+<details>
+<summary>BibTeX</summary>
 
-or Bibliography-like citation
-
-```
+```text
 @article{yueguoguo2026informationcocoon,
    title   = "Information Cocoon in the Era of Generative AI",
    author  = "Zhang, Le",
@@ -209,3 +207,5 @@ or Bibliography-like citation
    url     = "https://yueguoguo.github.io/2026/02/14/keep-intelligence/"
 }
 ```
+
+</details>

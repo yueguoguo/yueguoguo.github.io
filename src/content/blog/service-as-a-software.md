@@ -123,21 +123,17 @@ the relevant products that he interested in.
   Without loss of generosity, the example below assumes an LLM with
   multi-modality. 
 
-<html lang="en">
-  <head>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.0.0/mermaid.min.js"></script>
-  </head>
-	 
-<div class="mermaid">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.0.0/mermaid.min.js" defer></script>
+
+<pre class="mermaid">
 sequenceDiagram
     autonumber
-    User->>LLM: Find product information on the image.
+    User-&gt;&gt;LLM: Find product information on the image.
     Note over User,LLM: User provides prompt inputs.
-    LLM-->>LLM: Recognize the product on the image. 
-    LLM-->>User: Get product information.
-    User->>LLM: COMPLETION
-</div>
-</html>
+    LLM--&gt;&gt;LLM: Recognize the product on the image.
+    LLM--&gt;&gt;User: Get product information.
+    User-&gt;&gt;LLM: COMPLETION
+</pre>
 
 * Agent: the agent is designed to recommend products given the user inputs. The
   `User` sends a *request* to the `Agent` for a product recommendation based on
@@ -153,23 +149,17 @@ sequenceDiagram
   To simplify the illustration, the prompt-LLM sequences are merged into the
   agentic reasoning process where the product information is found. 
 
-<html lang="en">
-   <head>
-	 <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.0.0/mermaid.min.js"></script>
-    </head>
-	 
-<div class="mermaid">
+<pre class="mermaid">
 sequenceDiagram
     autonumber
-    User->>Agent: Buy a gift on the image for kids...
+    User-&gt;&gt;Agent: Buy a gift on the image for kids...
     Note over User,Agent: Parse user request to prompts.
-    Agent-->>Agent: Get product information.
+    Agent--&gt;&gt;Agent: Get product information.
     Note over Agent: Use tool to find products as required.
-    Agent-->>Agent: Search similar products.
-    Agent-->>User: Return products for kids.
-    User->>Agent: COMPLETION
-</div>
-</html>
+    Agent--&gt;&gt;Agent: Search similar products.
+    Agent--&gt;&gt;User: Return products for kids.
+    User-&gt;&gt;Agent: COMPLETION
+</pre>
 
 * ServSoft: the service based on the above agent system is defined as a *product
   recommendation* system, that the business context is to maximize the
@@ -183,27 +173,21 @@ sequenceDiagram
   the count of completion shall be within expectation in a well-defined ServSoft
   system. 
 
-<html lang="en">
-   <head>
-	 <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.0.0/mermaid.min.js"></script>
-    </head>
-	 
-<div class="mermaid">
+<pre class="mermaid">
 sequenceDiagram
     autonumber
-    User->>Service: Buy a gift on the image for kids...
-    Service->>Agent: Trigger an agent process
-    Agent-->>Agent: Get product information.
+    User-&gt;&gt;Service: Buy a gift on the image for kids...
+    Service-&gt;&gt;Agent: Trigger an agent process
+    Agent--&gt;&gt;Agent: Get product information.
     Note over Agent: Use tool to find products as required.
-    Agent-->>Agent: Search similar products.
-    Agent-->>User: Return products for kids.
+    Agent--&gt;&gt;Agent: Search similar products.
+    Agent--&gt;&gt;User: Return products for kids.
     alt is purchase
-        User->>Service: COMPLETION
+        User-&gt;&gt;Service: COMPLETION
     else is no purchase
-        User->>Service: ABORTION
+        User-&gt;&gt;Service: ABORTION
     end
-</div>
-</html>
+</pre>
 
 ### Mind the duality of probabilism and determinism
 
@@ -287,31 +271,25 @@ system, and an *orchestrator* facilitates the operations of them. Some agent
 process can be processed in parallel, depending on whether there is any reliance
 or not. 
 
-<html lang="en">
-   <head>
-	 <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.0.0/mermaid.min.js"></script>
-    </head>
-	 
-<div class="mermaid">
+<pre class="mermaid">
 sequenceDiagram
     autonumber
-    User->>Service: Buy dining sets to supply for restaurant.
+    User-&gt;&gt;Service: Buy dining sets to supply for restaurant.
     Note over User,Service: Multi-agent process
-    Service->>Agents: Search for similar products.
+    Service-&gt;&gt;Agents: Search for similar products.
     par parallel agent processes
-      Service->>Agents: Analyze sales strategy.
+      Service-&gt;&gt;Agents: Analyze sales strategy.
     and parallel agent processes
-      Service->>Agents: Understand inventory status.
+      Service-&gt;&gt;Agents: Understand inventory status.
     end
-    Service->>Agents: Optimize logistics plan.
-    Agents-->>User: Return detailed sales information.
+    Service-&gt;&gt;Agents: Optimize logistics plan.
+    Agents--&gt;&gt;User: Return detailed sales information.
     alt is purchase
-        User->>Service: COMPLETION
+        User-&gt;&gt;Service: COMPLETION
     else is no purchase
-        User->>Service: ABORTION
+        User-&gt;&gt;Service: ABORTION
     end
-</div>
-</html>
+</pre>
 
 In the LLM-based agent system, the ubiquitous language connects the universal
 interfaces that favor the integration of domain-specific data sets and
@@ -460,12 +438,12 @@ making them valuable for various real-world applications.
 
 ## Citation
 
-Plain citation as
+Zhang, Le. [“Uncover the subtle intricacies of Service-as-a-Software”](https://yueguoguo.github.io/2024/12/01/service-as-a-software/). *thinkloud*, December 1, 2024.
 
-Zhang, Le. Uncover the subtle intricacies of Service-as-a-Software. thinkloud. https://yueguoguo.github.io/2024/12/01/service-as-a-software/, 2024.
+<details>
+<summary>BibTeX</summary>
 
-or Bibliography-like citation
-```
+```text
 @article{yueguoguo2024saas,
   title   = "Uncover the subtle intricacies of Service-as-a-Software",
   author  = "Zhang, Le",
@@ -475,3 +453,5 @@ or Bibliography-like citation
   url     = "https://yueguoguo.github.io/2024/12/01/service-as-a-software/"
 }
 ```
+
+</details>
