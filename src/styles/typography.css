@@ -1,5 +1,10 @@
 :root {
   --text-size: 1rem;
+  --metadata-size: var(--text-size);
+
+  @media (width < 40rem) {
+    --metadata-size: 0.875rem;
+  }
 
   --font-weight-normal: 400;
 
@@ -33,6 +38,10 @@ body {
 
 a {
   color: var(--foreground);
+}
+
+time {
+  font-size: var(--metadata-size);
 }
 
 prose-content a:not([data-heading-anchor], :is(h1, h2, h3, h4, h5, h6) a) {
