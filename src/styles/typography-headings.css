@@ -1,0 +1,38 @@
+prose-content {
+  :is(h1, h2, h3, h4, h5, h6) {
+    margin-block: 1.5em 0.5em;
+    line-height: calc(var(--leading-offset) + 1em);
+    color: var(--foreground);
+    text-wrap: balance;
+
+    @media (width >= 64rem) {
+      scroll-margin-block-start: calc(var(--page-offset-top) - 0.2em);
+    }
+  }
+
+  :is(h2, h3, h4, h5, h6) {
+    [data-heading-anchor] {
+      margin-inline-start: 0.5ch;
+      color: var(--muted-foreground);
+      opacity: 0;
+
+      &::before {
+        content: "#";
+      }
+
+      &:hover {
+        color: var(--foreground);
+      }
+    }
+
+    &:is(:hover, :target) [data-heading-anchor] {
+      opacity: 1;
+    }
+
+    @media (hover: none) {
+      [data-heading-anchor] {
+        opacity: 1;
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+---
+import MetaPage from "@/components/MetaPage.astro"
+import NewsList from "@/components/NewsList.astro"
+import Layout from "@/layouts/Layout.astro"
+import { getNews } from "@/lib/content"
+
+const news = await getNews()
+---
+
+<Layout>
+  <MetaPage slot="head" title="News" />
+  {news.length === 0 && <prose-content><p>No news yet.</p></prose-content>}
+  {news.length > 0 && <NewsList items={news} />}
+</Layout>

@@ -1,0 +1,53 @@
+---
+import MetaPage from "@/components/MetaPage.astro"
+import { SOCIALS } from "@/consts"
+import Layout from "@/layouts/Layout.astro"
+import { getEntry } from "astro:content"
+
+const author = await getEntry("authors", "le-zhang")
+if (!author) throw new Error("Missing Le Zhang author profile")
+
+const { github, linkedin, scholar, email, rss } = SOCIALS
+---
+
+<Layout footerNote="Views are my own and do not represent my employer or affiliations.">
+  <MetaPage slot="head" />
+  <prose-content>
+    <p>
+      I’m {author.data.name} (he/him). {author.data.bio}
+      Over on <a href="/work/">Work</a>, you’ll find my
+      <a href="/work/?topic=research">research</a>,
+      <a href="/work/?topic=books">books</a>,
+      <a href="/work/?topic=open-source">open-source projects</a>, and
+      <a href="/work/?topic=patents">patents</a>.
+    </p>
+    <p>
+      On thinkloud, I write about applied AI, system design, and how teams make
+      decisions. My PhD research focused on memory design for hardware security,
+      and my publications are on
+      <a href={scholar.href}><scholar.icon aria-hidden="true" />Google Scholar</a>.
+      You can find my code on
+      <a href={github.href}><github.icon aria-hidden="true" />GitHub</a>
+      and connect with me on
+      <a href={linkedin.href}><linkedin.icon aria-hidden="true" />LinkedIn</a>.
+      You can also reach me by
+      <a href={email.href}><email.icon aria-hidden="true" />email</a>
+      or follow new posts via
+      <a href={rss.href}><rss.icon aria-hidden="true" />RSS</a>.
+    </p>
+  </prose-content>
+</Layout>
+
+<style>
+  a {
+    white-space: nowrap;
+  }
+
+  a svg {
+    display: inline-block;
+    width: 0.9em;
+    height: 0.9em;
+    margin-inline-end: 0.25em;
+    vertical-align: -0.08em;
+  }
+</style>

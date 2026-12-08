@@ -1,0 +1,49 @@
+---
+import { formatMonthDay } from "@/lib/utils"
+import type { CollectionEntry } from "astro:content"
+
+type Props = { post: CollectionEntry<"blog"> }
+const { post: { data } } = Astro.props
+---
+
+<li data-archive-tags={data.topic ?? ""}>
+  <h3><a href={data.path}>{data.title}</a></h3>
+  <p>{data.description}</p>
+  <time datetime={data.date.toISOString()}>{formatMonthDay(data.date)}</time>
+</li>
+
+<style>
+  li {
+    display: grid;
+    column-gap: var(--space-s);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  h3 {
+    overflow-wrap: anywhere;
+  }
+
+  time {
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+
+  p {
+    color: var(--prose-foreground);
+  }
+
+  @media (width >= 40rem) {
+    li {
+      grid-template-columns: 4rem minmax(0, 1fr);
+    }
+
+    :is(h3, p) {
+      grid-column: 2;
+    }
+
+    time {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+</style>

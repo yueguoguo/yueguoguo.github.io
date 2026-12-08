@@ -1,0 +1,89 @@
+:root {
+  --text-size: 1rem;
+  --metadata-size: var(--text-size);
+
+  @media (width < 40rem) {
+    --metadata-size: 0.875rem;
+  }
+
+  --font-weight-normal: 400;
+
+  --tracking-tight: -0.015em;
+  --leading-offset: 0.65rem;
+
+  --prose-foreground: light-dark(#777777, #bdbdbd);
+  --prose-marker:     color-mix(in oklab, var(--foreground) 30%, transparent);
+
+  --measure: 40rem;
+}
+
+*,
+::before,
+::after,
+::backdrop,
+::file-selector-button {
+  letter-spacing: var(--tracking-tight);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-size);
+  font-weight: var(--font-weight-normal);
+  text-wrap: pretty;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+  text-wrap: balance;
+}
+
+a {
+  color: var(--foreground);
+}
+
+time {
+  font-size: var(--metadata-size);
+}
+
+prose-content a:not([data-heading-anchor], :is(h1, h2, h3, h4, h5, h6) a) {
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, 0.0625em);
+  text-decoration-skip-ink: none;
+  text-underline-position: under;
+  text-underline-offset: -0.06em;
+}
+
+prose-content {
+  display: block;
+  line-height: calc(var(--leading-offset) + 1em);
+  color: var(--prose-foreground);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+
+  :where(
+      p,
+      ul,
+      ol,
+      blockquote,
+      pre,
+      table,
+      figure,
+      hr,
+      details,
+      math-display,
+      .expressive-code
+    ) {
+    margin-block: 0 1em;
+  }
+
+  > :first-child {
+    margin-block-start: 0;
+  }
+
+  > :last-child {
+    margin-block-end: 0;
+  }
+
+  :is(p, li) {
+    color: var(--prose-foreground);
+  }
+}

@@ -1,0 +1,37 @@
+---
+import ArchiveFilter from "@/components/ArchiveFilter.astro"
+import BlogCard from "@/components/BlogCard.astro"
+import MetaPage from "@/components/MetaPage.astro"
+import Layout from "@/layouts/Layout.astro"
+import { postCategories } from "@/lib/archive-categories"
+import { getPosts } from "@/lib/content"
+
+const posts = await getPosts()
+const archive = Map.groupBy(posts, (post) => post.data.date.getUTCFullYear())
+const categories = Object.fromEntries(Object.entries(postCategories).filter(([topic]) =>
+  posts.some((post) => post.data.topic === topic),
+))
+---
+
+<Layout>
+  <MetaPage slot="head" title="Posts" />
+  <ArchiveFilter label="Topics" {categories}>
+    <div class="year-archive">
+      {[...archive].map(([year, entries]) => (
+        <section aria-labelledby={`posts-${year}`}>
+          <h2 id={`posts-${year}`}>{year}</h2>
+          <ul>
+            {entries.map((post) => <BlogCard {post} />)}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </ArchiveFilter>
+</Layout>
+
+<style>
+  ul {
+    display: grid;
+    gap: var(--space-s);
+  }
+</style>

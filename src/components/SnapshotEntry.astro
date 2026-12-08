@@ -1,0 +1,57 @@
+---
+import type { ImageMetadata } from "astro"
+import { getImage, Image } from "astro:assets"
+
+type Props = {
+  image?: ImageMetadata
+  imageAlt?: string
+  tags?: string[]
+}
+
+const { image, imageAlt, tags } = Astro.props
+const fullSize = image && await getImage({ src: image, format: image.format })
+---
+
+<li data-archive-tags={tags?.join(" ")}>
+  <article>
+    <slot name="meta" />
+    <slot />
+    {image && fullSize && (
+      <a class="snapshot" href={fullSize.src} aria-label={`View full-size image. ${imageAlt ?? ""}`}>
+        <Image
+          src={image}
+          alt={imageAlt ?? ""}
+          widths={[360, 640, 960, 1200]}
+          sizes="(min-width: 42rem) 40rem, calc(100vw - 2rem)"
+        />
+      </a>
+    )}
+  </article>
+</li>
+
+<style>
+  li:not([hidden]) ~ li:not([hidden]) {
+    border-block-start: 1px solid var(--border);
+    padding-block-start: var(--space-m);
+  }
+
+  article {
+    display: grid;
+    gap: var(--space-s);
+    grid-template-columns: minmax(0, 1fr);
+    max-inline-size: var(--measure);
+    overflow-wrap: anywhere;
+  }
+
+  .snapshot {
+    cursor: zoom-in;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+</style>

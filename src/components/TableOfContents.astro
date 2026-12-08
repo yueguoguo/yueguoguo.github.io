@@ -1,0 +1,57 @@
+---
+import type { MarkdownHeading } from "astro"
+
+type Props = { headings: MarkdownHeading[]; compact?: boolean }
+const { headings, compact = false } = Astro.props
+---
+
+<nav class:list={[{ compact }]} aria-label="Table of contents">
+  <details open={!compact}>
+    <summary>On this page</summary>
+    <ul>
+      {headings.map(({ depth, slug, text }) => (
+        <li data-depth={depth}><a href={`#${slug}`}>{text}</a></li>
+      ))}
+    </ul>
+  </details>
+</nav>
+
+<style>
+  nav {
+    max-block-size: calc(100svh - var(--page-offset-top) - var(--page-offset-bottom));
+    overflow-y: auto;
+
+    &.compact {
+      display: none;
+    }
+
+    @media (width < 64rem) {
+      display: none;
+
+      &.compact {
+        display: block;
+        max-block-size: none;
+        margin-block-end: var(--space-m);
+      }
+    }
+  }
+
+  summary {
+    cursor: pointer;
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-3xs);
+    margin-block-start: var(--space-2xs);
+  }
+
+  li[data-depth="3"] {
+    padding-inline-start: var(--space-2xs);
+  }
+
+  li[data-depth="4"] {
+    padding-inline-start: var(--space-s);
+  }
+
+</style>
