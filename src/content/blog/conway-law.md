@@ -242,7 +242,7 @@ beginning*.
 
 ## Citation
 
-Zhang, Le. [“Conway's Law in the Age of AI Agent Systems”](https://yueguoguo.github.io/2026/04/01/conway-law/). *thinkloud*, April 1, 2026.
+<span class="identity-text">Zhang, Le</span>. [“Conway's Law in the Age of AI Agent Systems”](https://yueguoguo.github.io/2026/04/01/conway-law/). *<span class="identity-text">thinkloud</span>*, April 1, 2026.
 
 <details>
 <summary>BibTeX</summary>

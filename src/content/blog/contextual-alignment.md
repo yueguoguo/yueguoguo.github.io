@@ -207,7 +207,7 @@ bounded optimality is what is sufficiently required.
 
 ## Citation
 
-Zhang, Le. [“Contextual Alignment”](https://yueguoguo.github.io/2025/11/22/contextual-alignment/). *thinkloud*, November 22, 2025.
+<span class="identity-text">Zhang, Le</span>. [“Contextual Alignment”](https://yueguoguo.github.io/2025/11/22/contextual-alignment/). *<span class="identity-text">thinkloud</span>*, November 22, 2025.
 
 <details>
 <summary>BibTeX</summary>

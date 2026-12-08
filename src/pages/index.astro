@@ -1,6 +1,6 @@
 ---
 import MetaPage from "@/components/MetaPage.astro"
-import { SOCIALS } from "@/consts"
+import { SITE, SOCIALS } from "@/consts"
 import Layout from "@/layouts/Layout.astro"
 import { getEntry } from "astro:content"
 
@@ -14,7 +14,7 @@ const { github, linkedin, scholar, email, rss } = SOCIALS
   <MetaPage slot="head" />
   <prose-content>
     <p>
-      I’m {author.data.name} (he/him). {author.data.bio}
+      I’m <span class="identity-text">{author.data.name}</span> (he/him). {author.data.bio}
       Over on <a href="/work/">Work</a>, you’ll find my
       <a href="/work/?topic=research">research</a>,
       <a href="/work/?topic=books">books</a>,
@@ -22,7 +22,7 @@ const { github, linkedin, scholar, email, rss } = SOCIALS
       <a href="/work/?topic=patents">patents</a>.
     </p>
     <p>
-      On thinkloud, I write about applied AI, system design, and how teams make
+      On <span class="identity-text">{SITE.title}</span>, I write about applied AI, system design, and how teams make
       decisions. My PhD research focused on memory design for hardware security,
       and my publications are on
       <a href={scholar.href}><scholar.icon aria-hidden="true" />Google Scholar</a>.

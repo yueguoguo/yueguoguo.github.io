@@ -362,7 +362,7 @@ separated for single responsibilities.
 # References
 
 1. Martin, Robert C. (2005). "The Principles of OOD". butunclebob.com. 
-1. Andreas Argyriou, Miguel Gonzalez-Fierro, and Le Zhang, "Microsoft Recommenders:
+1. Andreas Argyriou, Miguel Gonzalez-Fierro, and <span class="identity-text">Le Zhang</span>, "Microsoft Recommenders:
 Best Practices for Production-Ready Recommender Systems".
 1. Pandas Development Team, "Pandas", url: https://doi.org/10.5281/zenodo.3509134, Zenodo, 2020
 1. Refactoring guru, "Strategy in Python".

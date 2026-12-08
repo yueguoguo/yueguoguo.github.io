@@ -431,7 +431,7 @@ exacerbate the consequences of these problems.
 
 ## Citation
 
-Zhang, Le. [“Where does the energy go - Understanding energy consumption of AI models”](https://yueguoguo.github.io/2024/03/10/where-does-energy-go/). *thinkloud*, March 10, 2024.
+<span class="identity-text">Zhang, Le</span>. [“Where does the energy go - Understanding energy consumption of AI models”](https://yueguoguo.github.io/2024/03/10/where-does-energy-go/). *<span class="identity-text">thinkloud</span>*, March 10, 2024.
 
 <details>
 <summary>BibTeX</summary>
