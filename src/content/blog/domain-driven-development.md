@@ -372,7 +372,7 @@ whole process can be made much simpler than before.
 
 ## Citation
 
-Zhang, Le. [“Ubiquitous language for domain-driven development”](https://yueguoguo.github.io/2023/12/13/domain-driven-development/). *thinkloud*, December 13, 2023.
+<span class="identity-text">Zhang, Le</span>. [“Ubiquitous language for domain-driven development”](https://yueguoguo.github.io/2023/12/13/domain-driven-development/). *<span class="identity-text">thinkloud</span>*, December 13, 2023.
 
 <details>
 <summary>BibTeX</summary>

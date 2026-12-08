@@ -192,7 +192,7 @@ single one of those problems could be easily solved by vibe coding.**
 
 ## Citation
 
-Zhang, Le. [“Information Cocoon in the Era of Generative AI”](https://yueguoguo.github.io/2026/02/14/keep-intelligence/). *thinkloud*, February 14, 2026.
+<span class="identity-text">Zhang, Le</span>. [“Information Cocoon in the Era of Generative AI”](https://yueguoguo.github.io/2026/02/14/keep-intelligence/). *<span class="identity-text">thinkloud</span>*, February 14, 2026.
 
 <details>
 <summary>BibTeX</summary>

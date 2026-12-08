@@ -428,7 +428,7 @@ making them valuable for various real-world applications.
    Models, 2024
 1. Dongsheng Li, *et al*, Recommender Systems: Frontiers and Practices, Springer
    Nature, 2024. 
-1. Le Zhang, Ubiquitous language for domain-driven development, thinkloud, 2023.
+1. <span class="identity-text">Le Zhang</span>, Ubiquitous language for domain-driven development, <span class="identity-text">thinkloud</span>, 2023.
 1. Steven Okamoto, *et al*, The Impact of Vertical Specialization on Hierarchical
    Multi-Agent Systems, AAAI, 2008
 1. Haoyi Xiong *et al*, Natural Language based Context Modeling and Reasoning for
@@ -438,7 +438,7 @@ making them valuable for various real-world applications.
 
 ## Citation
 
-Zhang, Le. [“Uncover the subtle intricacies of Service-as-a-Software”](https://yueguoguo.github.io/2024/12/01/service-as-a-software/). *thinkloud*, December 1, 2024.
+<span class="identity-text">Zhang, Le</span>. [“Uncover the subtle intricacies of Service-as-a-Software”](https://yueguoguo.github.io/2024/12/01/service-as-a-software/). *<span class="identity-text">thinkloud</span>*, December 1, 2024.
 
 <details>
 <summary>BibTeX</summary>

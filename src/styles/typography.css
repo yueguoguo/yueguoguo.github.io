@@ -40,6 +40,10 @@ a {
   color: var(--foreground);
 }
 
+.identity-text {
+  color: var(--navigation-divider);
+}
+
 time {
   font-size: var(--metadata-size);
 }

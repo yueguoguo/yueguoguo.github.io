@@ -216,7 +216,7 @@ code](https://www.microsoft.com/en-us/research/blog/trust-and-accountability-in-
 
 ## Citation
 
-Zhang, Le. [“From Finger Gymnastics To Chain-of-Thoughts”](https://yueguoguo.github.io/2024/09/07/ai-tool/). *thinkloud*, September 7, 2024.
+<span class="identity-text">Zhang, Le</span>. [“From Finger Gymnastics To Chain-of-Thoughts”](https://yueguoguo.github.io/2024/09/07/ai-tool/). *<span class="identity-text">thinkloud</span>*, September 7, 2024.
 
 <details>
 <summary>BibTeX</summary>

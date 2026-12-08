@@ -127,7 +127,7 @@ Zhonghai Wu, Xuming Hu, Philip S. Yu, Ying Li.
 
 ## Citation
 
-Zhang, Le. [“Ops is Still All You Need”](https://yueguoguo.github.io/2025/10/05/aiops/). *thinkloud*, October 5, 2025.
+<span class="identity-text">Zhang, Le</span>. [“Ops is Still All You Need”](https://yueguoguo.github.io/2025/10/05/aiops/). *<span class="identity-text">thinkloud</span>*, October 5, 2025.
 
 <details>
 <summary>BibTeX</summary>

@@ -338,7 +338,7 @@ system.
 
 ## Citation
 
-Zhang, Le. [“Outcome-driven AI”](https://yueguoguo.github.io/2025/04/01/outcome-driven-ai/). *thinkloud*, April 1, 2025.
+<span class="identity-text">Zhang, Le</span>. [“Outcome-driven AI”](https://yueguoguo.github.io/2025/04/01/outcome-driven-ai/). *<span class="identity-text">thinkloud</span>*, April 1, 2025.
 
 <details>
 <summary>BibTeX</summary>
