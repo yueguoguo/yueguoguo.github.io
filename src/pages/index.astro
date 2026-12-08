@@ -7,7 +7,7 @@ import { getEntry } from "astro:content"
 const author = await getEntry("authors", "le-zhang")
 if (!author) throw new Error("Missing Le Zhang author profile")
 
-const { github, linkedin, scholar, email, rss } = SOCIALS
+const { github, linkedin, scholar, rss } = SOCIALS
 ---
 
 <Layout footerNote="Views are my own and do not represent my employer or affiliations.">
@@ -30,9 +30,7 @@ const { github, linkedin, scholar, email, rss } = SOCIALS
       <a href={github.href}><github.icon aria-hidden="true" />GitHub</a>
       and connect with me on
       <a href={linkedin.href}><linkedin.icon aria-hidden="true" />LinkedIn</a>.
-      You can also reach me by
-      <a href={email.href}><email.icon aria-hidden="true" />email</a>
-      or follow new posts via
+      You can follow new posts via
       <a href={rss.href}><rss.icon aria-hidden="true" />RSS</a>.
     </p>
   </prose-content>
