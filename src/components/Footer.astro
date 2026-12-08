@@ -6,7 +6,7 @@ const { note } = Astro.props
 ---
 
 <footer>
-  <p>&copy; {new Date().getFullYear()} <span class="identity-text">{SITE.title}</span></p>
+  <p>&copy; {new Date().getFullYear()} {SITE.title}</p>
   {note && <p class="note">{note}</p>}
 </footer>
 
