@@ -372,12 +372,12 @@ whole process can be made much simpler than before.
 
 ## Citation
 
-Plain citation as
+Zhang, Le. [“Ubiquitous language for domain-driven development”](https://yueguoguo.github.io/2023/12/13/domain-driven-development/). *thinkloud*, December 13, 2023.
 
-Zhang, Le. Ubiquitous language for domain-driven development. thinkloud. https://yueguoguo.github.io/2023/12/13/domain-driven-development/, 2024.
+<details>
+<summary>BibTeX</summary>
 
-or Bibliography-like citation
-```
+```text
 @article{yueguoguo2024ddd,
   title   = "Ubiquitous language for domain-driven development",
   author  = "Zhang, Le",
@@ -387,3 +387,5 @@ or Bibliography-like citation
   url     = "https://yueguoguo.github.io/2023/12/13/domain-driven-development/"
 }
 ```
+
+</details>

@@ -207,20 +207,20 @@ bounded optimality is what is sufficiently required.
 
 ## Citation
 
-Plain citation as
+Zhang, Le. [“Contextual Alignment”](https://yueguoguo.github.io/2025/11/22/contextual-alignment/). *thinkloud*, November 22, 2025.
 
-Zhang, Le. Contextual Alignment. thinkloud.
-https://yueguoguo.github.io/2025/11/22/contextual-alignment, 2025
+<details>
+<summary>BibTeX</summary>
 
-or Bibliography-like citation
-
-```
+```text
 @article{yueguoguo2025contextualalignment,
-   title   = “Contextual Alignment”,
-   author  = “Zhang, Le”,
-   journal = “yueguoguo.github.io”,
-   year    = “2025”,
-   month   = “Dec”,
-   url     = “https://yueguoguo.github.io/2025/11/22/contextual-alignment/”
+   title   = "Contextual Alignment",
+   author  = "Zhang, Le",
+   journal = "yueguoguo.github.io",
+   year    = "2025",
+   month   = "Nov",
+   url     = "https://yueguoguo.github.io/2025/11/22/contextual-alignment/"
 }
 ```
+
+</details>

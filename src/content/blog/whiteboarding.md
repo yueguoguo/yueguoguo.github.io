@@ -200,13 +200,12 @@ deciding together what to do next.
 
 ## Citation
 
-Plain citation
+Zhang, Le. [“Why I Went Back to the Whiteboard in the Age of AI”](https://yueguoguo.github.io/2026/11/21/whiteboarding/). *thinkloud*, November 21, 2026.
 
-Zhang, Le. “Why I Went Back to the Whiteboard in the Age of AI.” thinkloud, November 21, 2026. [Post URL](https://yueguoguo.github.io/2026/11/21/whiteboarding/).
+<details>
+<summary>BibTeX</summary>
 
-BibTeX
-
-```
+```text
 @article{yueguoguo2026whiteboarding,
    title   = "Why I Went Back to the Whiteboard in the Age of {AI}",
    author  = "Zhang, Le",
@@ -216,3 +215,5 @@ BibTeX
    url     = "https://yueguoguo.github.io/2026/11/21/whiteboarding/"
 }
 ```
+
+</details>

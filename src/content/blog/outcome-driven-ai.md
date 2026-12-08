@@ -238,11 +238,9 @@ The following is the diagram that shows an illustrating architecture of how the
 *outcome* for each modular component of an AI system is *chained* to contribute
 to the ultimate goal. 
 
-<html lang="en">
-  <head>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.0.0/mermaid.min.js"></script>
-  </head>
-<div class="mermaid">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.0.0/mermaid.min.js" defer></script>
+
+<pre class="mermaid">
 graph LR
     subgraph Component1[Component 1 - LLM]
         A1[Sub-component A1]
@@ -269,19 +267,19 @@ graph LR
     end
 
     %% Connections for Component 1
-    A1 -->|pass-through| B1
-    B1 -->|pass-through| C1
-    C1 -->|rule-based| F
+    A1 --&gt;|pass-through| B1
+    B1 --&gt;|pass-through| C1
+    C1 --&gt;|rule-based| F
 
     %% Connections for Component 2
-    A2 -->|pass-through| B2
+    A2 --&gt;|pass-through| B2
 
-    A3 -->|additive| M
-    B3 -->|additive| M
+    A3 --&gt;|additive| M
+    B3 --&gt;|additive| M
 
     %% Connections for Component 2 and 3
-    M -->|pass-through| F
-    B2 -->|pass-through| F
+    M --&gt;|pass-through| F
+    B2 --&gt;|pass-through| F
 
     %% Styling
     classDef component fill:#bbf,stroke:#333,stroke-width:1px
@@ -289,8 +287,7 @@ graph LR
 
     class A1,B1,C1,A2,B2,C2,A3,B3 component
     class F,M,I impact
-</div>
-</html>
+</pre>
 
 The *sub-components* in a *Component* has its own evaluation metrics and
 outcome-driven design constraints. Example of such is that, a vector database
@@ -341,12 +338,12 @@ system.
 
 ## Citation
 
-Plain citation as
+Zhang, Le. [“Outcome-driven AI”](https://yueguoguo.github.io/2025/04/01/outcome-driven-ai/). *thinkloud*, April 1, 2025.
 
-Zhang, Le. Outcome-driven AI. thinkloud. https://yueguoguo.github.io/2025/04/01/outcome-driven-ai/, 2025.
+<details>
+<summary>BibTeX</summary>
 
-or Bibliography-like citation
-```
+```text
 @article{yueguoguo2025outcomedrivenai,
   title   = "Outcome-driven AI",
   author  = "Zhang, Le",
@@ -356,3 +353,5 @@ or Bibliography-like citation
   url     = "https://yueguoguo.github.io/2025/04/01/outcome-driven-ai/"
 }
 ```
+
+</details>

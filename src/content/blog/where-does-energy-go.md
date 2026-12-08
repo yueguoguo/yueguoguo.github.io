@@ -431,12 +431,12 @@ exacerbate the consequences of these problems.
 
 ## Citation
 
-Plain citation as
+Zhang, Le. [“Where does the energy go - Understanding energy consumption of AI models”](https://yueguoguo.github.io/2024/03/10/where-does-energy-go/). *thinkloud*, March 10, 2024.
 
-Zhang, Le. Where does the energy go - Understanding energy consumption of AI models. thinkloud. https://yueguoguo.github.io/2024/03/10/where-does-energy-go/, 2024.
+<details>
+<summary>BibTeX</summary>
 
-or Bibliography-like citation
-```
+```text
 @article{yueguoguo2024energy,
   title   = "Where does the energy go - Understanding energy consumption of AI models",
   author  = "Zhang, Le",
@@ -446,3 +446,5 @@ or Bibliography-like citation
   url     = "https://yueguoguo.github.io/2024/03/10/where-does-energy-go/"
 }
 ```
+
+</details>

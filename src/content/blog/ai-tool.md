@@ -171,17 +171,13 @@ definite for all of the machine learning models where patterns are learnt from s
 model will produce the same output for the same input, and thus, the operationalization of the model should be overseen
 by a human for accountability and responsibility*. 
 
-<html lang="en">
-   <head>
-	 <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/8.0.0/mermaid.min.js"></script>
-    </head>
-	 
-<div class="mermaid">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.0.0/mermaid.min.js" defer></script>
+
+<pre class="mermaid">
 graph LR 
-    A[Programmer] -->|"Prompt"| B[AI Assistant]
-    B -->|"Code"| C[Application]
-</div>
-</html>
+    A[Programmer] --&gt;|"Prompt"| B[AI Assistant]
+    B --&gt;|"Code"| C[Application]
+</pre>
 
 <font size="1">The above diagram shows the AI-based approach to programming. The programmer provides a prompt to the AI, and the AI generates code. The programmer is responsible for the prompt, and the AI is responsible for the code.</font>
 
@@ -220,12 +216,12 @@ code](https://www.microsoft.com/en-us/research/blog/trust-and-accountability-in-
 
 ## Citation
 
-Plain citation as
+Zhang, Le. [“From Finger Gymnastics To Chain-of-Thoughts”](https://yueguoguo.github.io/2024/09/07/ai-tool/). *thinkloud*, September 7, 2024.
 
-Zhang, Le. From Finger Gymnastics To Chain-of-Thoughts. thinkloud. https://yueguoguo.github.io/2024/09/07/ai-tool/
+<details>
+<summary>BibTeX</summary>
 
-or Bibliography-like citation
-```
+```text
 @article{yueguoguo2024cot,
   title   = "From Finger Gymnastics To Chain-of-Thoughts",
   author  = "Zhang, Le",
@@ -235,3 +231,5 @@ or Bibliography-like citation
   url     = "https://yueguoguo.github.io/2024/09/07/ai-tool/"
 }
 ```
+
+</details>
